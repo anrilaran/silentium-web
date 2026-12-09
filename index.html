@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SILENTIUM — Slow Web Spaces · Anri Laran</title>
+  <meta name="description" content="SILENTIUM is a collection of quiet, zero-backend Slow Web architectural spaces by Anri Laran. Enter Ocean Island or High Mist." />
+  <meta name="theme-color" content="#0a0c10" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    :root {
+      --bg: #0a0c10;
+      --surface: rgba(17, 21, 29, 0.72);
+      --surface-hover: rgba(24, 30, 42, 0.88);
+      --line: rgba(255, 255, 255, 0.11);
+      --line-strong: rgba(246, 194, 139, 0.45);
+      --text: #eef2f7;
+      --muted: #8b96a8;
+      --accent: #f6c28b;
+      --accent-soft: rgba(246, 194, 139, 0.14);
+    }
+    html, body {
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding:
+        calc(22px + env(safe-area-inset-top, 0px))
+        clamp(18px, 4vw, 48px)
+        calc(22px + env(safe-area-inset-bottom, 0px));
+      background:
+        radial-gradient(ellipse 80% 48% at 50% 0%, rgba(246, 194, 139, 0.08) 0%, rgba(10, 12, 16, 0) 68%),
+        radial-gradient(ellipse 64% 40% at 50% 100%, rgba(56, 189, 248, 0.06) 0%, rgba(10, 12, 16, 0) 70%),
+        var(--bg);
+    }
+
+    /* Subtle architectural vertical axis */
+    .axis-line {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.06) 22%, rgba(255,255,255,0.06) 78%, rgba(255,255,255,0) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Fade veil for smooth transition into 3D space */
+    #portal-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: #07090d;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.36s ease;
+    }
+    #portal-veil.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    header, main, footer {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    /* Top bar */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .brand-origin {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+    .brand-origin:hover {
+      color: var(--text);
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(246, 194, 139, 0.75);
+    }
+
+    /* Hero */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(32px, 7vh, 72px) 0;
+      gap: clamp(30px, 5vh, 52px);
+    }
+    .hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    h1 {
+      font-size: clamp(32px, 7.2vw, 64px);
+      font-weight: 300;
+      letter-spacing: 0.38em;
+      text-indent: 0.38em;
+      text-transform: uppercase;
+      color: #f8fafc;
+      line-height: 1.1;
+    }
+    .hero-sub {
+      max-width: 540px;
+      font-size: clamp(13px, 1.8vw, 15px);
+      line-height: 1.65;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* 3-portal architectural grid */
+    .portals {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .portal-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 236px;
+      padding: 22px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+    }
+    .portal-card.active {
+      border-color: var(--line-strong);
+      background: linear-gradient(160deg, rgba(26, 32, 44, 0.88) 0%, rgba(14, 18, 25, 0.90) 100%);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+      cursor: pointer;
+    }
+    .portal-card.active:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48);
+    }
+    .portal-card.upcoming {
+      opacity: 0.56;
+      cursor: default;
+    }
+    .portal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .portal-badge {
+      padding: 3px 9px;
+      border-radius: 9999px;
+      border: 1px solid var(--line);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+    }
+    .portal-card.active .portal-badge {
+      border-color: rgba(246, 194, 139, 0.45);
+      background: var(--accent-soft);
+      color: #fde6cc;
+    }
+    .portal-title {
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: #f8fafc;
+      margin-bottom: 8px;
+    }
+    .portal-desc {
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .portal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .meta-tag {
+      font-size: 10px;
+      color: #b4c0d0;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .portal-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 9999px;
+      background: var(--accent);
+      color: #16110b;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      transition: background 0.18s ease;
+    }
+    .portal-card.active:hover .portal-cta {
+      background: #fbd8b2;
+    }
+    .portal-locked {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #6f7a8c;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Footer */
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .footer-link {
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.18s ease;
+    }
+    .footer-link:hover {
+      color: var(--text);
+    }
+    .footer-link.support {
+      color: #e6cfb3;
+    }
+    .footer-link.support:hover {
+      color: var(--accent);
+    }
+
+    /* Space preview banner with gentle lower water ripple */
+    .portal-preview {
+      position: relative;
+      height: 112px;
+      margin-bottom: 14px;
+      border-radius: 11px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background:
+        radial-gradient(ellipse 75% 55% at 50% 25%, rgba(246, 194, 139, 0.22) 0%, rgba(18, 25, 36, 0.92) 70%),
+        linear-gradient(180deg, #131a24 0%, #0b1118 58%, #07131d 100%);
+    }
+    .portal-preview-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.78;
+      filter: contrast(1.04) saturate(0.92);
+      transform: scale(1.03);
+      transition: transform 0.6s ease, opacity 0.35s ease;
+    }
+    .portal-card.active:hover .portal-preview-img {
+      transform: scale(1.07);
+      opacity: 0.92;
+    }
+    .portal-preview-horizon {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 54%;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(246, 194, 139, 0) 0%, rgba(246, 194, 139, 0.48) 50%, rgba(246, 194, 139, 0) 100%);
+      pointer-events: none;
+    }
+    .portal-ripple-band {
+      position: absolute;
+      left: -8%;
+      right: -8%;
+      bottom: -4px;
+      height: 46%;
+      background:
+        repeating-linear-gradient(
+          180deg,
+          rgba(125, 211, 252, 0.03) 0px,
+          rgba(125, 211, 252, 0.14) 2px,
+          rgba(7, 19, 29, 0.28) 5px,
+          rgba(125, 211, 252, 0.06) 8px
+        );
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.95) 55%, rgba(0,0,0,1) 100%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.95) 55%, rgba(0,0,0,1) 100%);
+      animation: waterRippleDrift 5.2s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    .portal-card.upcoming .portal-preview {
+      height: 76px;
+      opacity: 0.65;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(10,12,16,0.75) 100%);
+    }
+    @keyframes waterRippleDrift {
+      0% {
+        transform: translateX(-1.5%) skewX(-2.2deg) scaleY(0.96);
+      }
+      50% {
+        transform: translateX(1.2%) skewX(1.8deg) scaleY(1.04);
+      }
+      100% {
+        transform: translateX(2.2%) skewX(-1.5deg) scaleY(0.98);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .portal-ripple-band {
+        animation: none;
+      }
+      #portal-veil {
+        transition: none;
+      }
+    }
+
+    @media (max-width: 840px) {
+      .portals {
+        grid-template-columns: 1fr;
+      }
+      .portal-card {
+        min-height: 0;
+      }
+      .axis-line {
+        display: none;
+      }
+    }
+    @media (max-width: 480px) {
+      header {
+        font-size: 10px;
+        letter-spacing: 0.10em;
+      }
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="axis-line" aria-hidden="true"></div>
+  <div id="portal-veil" aria-hidden="true"></div>
+
+  <header>
+    <a class="brand-origin" href="https://anrilaran.art" target="_blank" rel="noopener">anrilaran.art ↗</a>
+    <span class="status-pill"><span class="status-dot"></span>Slow Web · Static 3D</span>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="SILENTIUM introduction">
+      <h1>SILENTIUM</h1>
+      <p class="hero-sub">
+        Quiet architectural spaces in the browser. Walk, listen to the water, watch the light shift across the day. No accounts, no feeds, no noise.
+      </p>
+    </section>
+
+    <section class="portals" aria-label="Spaces">
+      <a class="portal-card active" id="enter-ocean-island" href="./ocean-island.html">
+        <div>
+          <div class="portal-top">
+            <span>Space 01</span>
+            <span class="portal-badge">Open</span>
+          </div>
+          <div class="portal-preview" aria-hidden="true">
+            <img class="portal-preview-img" src="./textures/ocean-island-preview.jpg" alt="" onerror="this.style.display='none'" />
+            <div class="portal-preview-horizon"></div>
+            <div class="portal-ripple-band"></div>
+          </div>
+          <div>
+            <h2 class="portal-title">Ocean Island</h2>
+            <p class="portal-desc">
+              A glass-and-wood meditation hall above the water. Wooden pier, rooftop fire lounge, binocular horizon view, Riva boat routes, and a full 24-hour light cycle.
+            </p>
+            <div class="portal-meta">
+              <span class="meta-tag">WebGL 3D</span>
+              <span class="meta-tag">Procedural Audio</span>
+              <span class="meta-tag">Desktop &amp; Mobile</span>
+            </div>
+          </div>
+        </div>
+        <span class="portal-cta">
+          <span>Enter Space</span>
+          <span aria-hidden="true">→</span>
+        </span>
+      </a>
+
+      <a class="portal-card active" id="enter-high-mist" href="./high-mist.html">
+        <div>
+          <div class="portal-top">
+            <span>Space 02</span>
+            <span class="portal-badge">Open</span>
+          </div>
+          <div class="portal-preview" aria-hidden="true">
+            <img class="portal-preview-img" src="./textures/high-mist-preview.jpg" alt="" onerror="this.style.display='none'" />
+            <div class="portal-preview-horizon"></div>
+            <div class="portal-ripple-band"></div>
+          </div>
+          <div>
+            <h2 class="portal-title">High Mist</h2>
+            <p class="portal-desc">
+              Icelandic thermal lagoon, snow-dusted basalt shores, two-wing pavilion with hearth, vinyl corner and 4D meditation space, plus veranda lounge and checkers.
+            </p>
+            <div class="portal-meta">
+              <span class="meta-tag">WebGL 3D</span>
+              <span class="meta-tag">4D Meditation</span>
+              <span class="meta-tag">Desktop &amp; Mobile</span>
+            </div>
+          </div>
+        </div>
+        <span class="portal-cta">
+          <span>Enter Space</span>
+          <span aria-hidden="true">→</span>
+        </span>
+      </a>
+
+      <div class="portal-card upcoming" aria-disabled="true">
+        <div>
+          <div class="portal-top">
+            <span>Space 03</span>
+            <span class="portal-badge">In Preparation</span>
+          </div>
+          <div class="portal-preview" aria-hidden="true">
+            <div class="portal-ripple-band"></div>
+          </div>
+          <div>
+            <h2 class="portal-title">Night Stone</h2>
+            <p class="portal-desc">
+              Monolithic coastal sanctuary carved into dark basalt. Moonlight reflections, deep acoustic resonance, and uninterrupted stillness.
+            </p>
+          </div>
+        </div>
+        <div class="portal-locked">Scheduled · Future Space</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© Anri Laran · silentium.anrilaran.art</span>
+    <div class="footer-links">
+      <a class="footer-link" href="https://anrilaran.art" target="_blank" rel="noopener">Studio ↗</a>
+      <!-- Replace SUPPORT_URL below when connecting your donation/support page -->
+      <a class="footer-link support" id="support-link" href="https://anrilaran.art" target="_blank" rel="noopener">Support the Next Space ↗</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const portalLinks = [
+        document.getElementById('enter-ocean-island'),
+        document.getElementById('enter-high-mist')
+      ].filter(Boolean);
+      const veil = document.getElementById('portal-veil');
+      if (!portalLinks.length || !veil) return;
+
+      portalLinks.forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          const targetUrl = link.getAttribute('href') || './ocean-island.html';
+          veil.classList.add('active');
+          setTimeout(function () {
+            window.location.href = targetUrl;
+          }, 340);
+        });
+      });
+
+      window.addEventListener('pageshow', function () {
+        veil.classList.remove('active');
+      });
+    })();
+  </script>
+</body>
+</html>
