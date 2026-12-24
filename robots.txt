@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://silentium.anrilaran.art/sitemap.xml
