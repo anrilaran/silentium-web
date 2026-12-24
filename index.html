@@ -322,11 +322,12 @@
       border-top: 1px solid var(--line);
       font-size: 11.5px;
       color: var(--muted);
+      z-index: 20;
     }
     .footer-links {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       flex-wrap: wrap;
     }
     .footer-link {
@@ -338,11 +339,149 @@
     .footer-link:hover {
       color: var(--text);
     }
-    .footer-link.support {
-      color: #e6cfb3;
+
+    /* Architectural Support / Patronage Trigger & Popover */
+    .support-anchor {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
     }
-    .footer-link.support:hover {
+    .support-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 9999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(246, 194, 139, 0.45);
+      color: #fde6cc;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .support-trigger:hover,
+    .support-trigger[aria-expanded="true"] {
+      background: rgba(246, 194, 139, 0.22);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .support-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px rgba(246, 194, 139, 0.7);
+      flex-shrink: 0;
+    }
+
+    .support-popover {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 14px);
+      width: 316px;
+      padding: 20px;
+      border-radius: 16px;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.62);
+      color: var(--text);
+      z-index: 40;
+      opacity: 0;
+      transform: translateY(10px) scale(0.985);
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s ease;
+    }
+    .support-popover.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      visibility: visible;
+    }
+    .support-popover-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .support-label {
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
       color: var(--accent);
+      font-weight: 600;
+    }
+    .support-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .support-close:hover {
+      color: var(--text);
+      border-color: var(--line-strong);
+      background: rgba(255, 255, 255, 0.09);
+    }
+    .support-title {
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: #f8fafc;
+      margin-bottom: 8px;
+    }
+    .support-desc {
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .support-tiers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .support-tier-chip {
+      font-size: 10px;
+      color: #b4c0d0;
+      padding: 4px 9px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .support-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 9999px;
+      background: var(--accent);
+      color: #16110b;
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      transition: background 0.18s ease;
+    }
+    .support-cta:hover {
+      background: #fbd8b2;
     }
 
     /* Space preview banner with gentle lower water ripple */
@@ -420,7 +559,8 @@
       .portal-ripple-band {
         animation: none;
       }
-      #portal-veil {
+      #portal-veil,
+      .support-popover {
         transition: none;
       }
     }
@@ -444,6 +584,16 @@
       footer {
         flex-direction: column;
         align-items: flex-start;
+      }
+      .support-anchor {
+        position: static;
+      }
+      .support-popover {
+        position: fixed;
+        left: 16px;
+        right: 16px;
+        bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+        width: auto;
       }
     }
   </style>
@@ -559,8 +709,51 @@
     <span>© Anri Laran · silentium.anrilaran.art</span>
     <div class="footer-links">
       <a class="footer-link" href="https://anrilaran.art" target="_blank" rel="noopener">Studio ↗</a>
-      <!-- Replace SUPPORT_URL below when connecting your donation/support page -->
-      <a class="footer-link support" id="support-link" href="https://anrilaran.art" target="_blank" rel="noopener">Support the Next Space ↗</a>
+
+      <div class="support-anchor" id="support-anchor">
+        <button
+          type="button"
+          class="support-trigger"
+          id="support-trigger"
+          aria-expanded="false"
+          aria-controls="support-popover"
+        >
+          <span class="support-dot" aria-hidden="true"></span>
+          <span>Support the Next Space ↗</span>
+        </button>
+
+        <div
+          class="support-popover"
+          id="support-popover"
+          role="dialog"
+          aria-modal="false"
+          aria-labelledby="support-card-title"
+          aria-hidden="true"
+        >
+          <div class="support-popover-top">
+            <span class="support-label">Patronage · Slow Web</span>
+            <button type="button" class="support-close" id="support-close" aria-label="Close support card">×</button>
+          </div>
+          <h2 class="support-title" id="support-card-title">Keep the Silence</h2>
+          <p class="support-desc">
+            No ads, no trackers, no algorithmic noise. Support covers hosting, domains, and the slow construction of new meditative spaces.
+          </p>
+          <div class="support-tiers">
+            <span class="support-tier-chip">Quiet Observer · $3/mo</span>
+            <span class="support-tier-chip">Patron of Silence · $9/mo</span>
+          </div>
+          <!-- Replace YOUR_PAGE with your published Patreon URL -->
+          <a
+            class="support-cta"
+            href="https://www.patreon.com/cw/InSilentium"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Support on Patreon</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
     </div>
   </footer>
 
@@ -572,22 +765,61 @@
         document.getElementById('enter-zen-garden')
       ].filter(Boolean);
       const veil = document.getElementById('portal-veil');
-      if (!portalLinks.length || !veil) return;
-
-      portalLinks.forEach(function (link) {
-        link.addEventListener('click', function (e) {
-          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-          e.preventDefault();
-          const targetUrl = link.getAttribute('href') || './ocean-island.html';
-          veil.classList.add('active');
-          setTimeout(function () {
-            window.location.href = targetUrl;
-          }, 340);
+      if (portalLinks.length && veil) {
+        portalLinks.forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
+            const targetUrl = link.getAttribute('href') || './ocean-island.html';
+            veil.classList.add('active');
+            setTimeout(function () {
+              window.location.href = targetUrl;
+            }, 340);
+          });
         });
+
+        window.addEventListener('pageshow', function () {
+          veil.classList.remove('active');
+        });
+      }
+
+      /* Support popover toggle, Escape-key and outside-click dismiss */
+      const supportAnchor = document.getElementById('support-anchor');
+      const supportTrigger = document.getElementById('support-trigger');
+      const supportPopover = document.getElementById('support-popover');
+      const supportClose = document.getElementById('support-close');
+
+      if (!supportAnchor || !supportTrigger || !supportPopover || !supportClose) return;
+
+      function setSupportOpen(isOpen) {
+        supportPopover.classList.toggle('open', isOpen);
+        supportPopover.setAttribute('aria-hidden', String(!isOpen));
+        supportTrigger.setAttribute('aria-expanded', String(isOpen));
+      }
+
+      supportTrigger.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const isCurrentlyOpen = supportPopover.classList.contains('open');
+        setSupportOpen(!isCurrentlyOpen);
       });
 
-      window.addEventListener('pageshow', function () {
-        veil.classList.remove('active');
+      supportClose.addEventListener('click', function () {
+        setSupportOpen(false);
+        supportTrigger.focus();
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!supportPopover.classList.contains('open')) return;
+        if (!supportAnchor.contains(e.target)) {
+          setSupportOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && supportPopover.classList.contains('open')) {
+          setSupportOpen(false);
+          supportTrigger.focus();
+        }
       });
     })();
   </script>
