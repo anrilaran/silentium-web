@@ -179,16 +179,44 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
+    }
+    /* Inline-flex lockup shrinks divider to exact width of SILENTIUM */
+    .hero-brand {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: stretch;
+      max-width: 100%;
     }
     h1 {
       font-size: clamp(32px, 7.2vw, 64px);
       font-weight: 300;
       letter-spacing: 0.38em;
-      text-indent: 0.38em;
+      /* Cancel trailing letter-spacing so container right edge aligns flush with M */
+      margin-right: -0.38em;
+      text-align: center;
       text-transform: uppercase;
       color: #f8fafc;
       line-height: 1.1;
+      white-space: nowrap;
+    }
+    .hero-divider {
+      width: 100%;
+      height: 1px;
+      background: rgba(238, 242, 247, 0.24);
+      margin: 12px 0 11px;
+    }
+    .hero-motto {
+      font-size: clamp(8.5px, 1.45vw, 11px);
+      font-weight: 400;
+      line-height: 1.3;
+      letter-spacing: 0.24em;
+      /* Cancel trailing letter-spacing for optically centered alignment */
+      margin-right: -0.24em;
+      text-align: center;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
     }
     .hero-sub {
       max-width: 540px;
@@ -581,6 +609,17 @@
         font-size: 10px;
         letter-spacing: 0.10em;
       }
+      /* Keep title and motto comfortably inside narrow mobile viewports */
+      h1 {
+        font-size: clamp(26px, 7.6vw, 34px);
+        letter-spacing: 0.32em;
+        margin-right: -0.32em;
+      }
+      .hero-motto {
+        font-size: 8.5px;
+        letter-spacing: 0.14em;
+        margin-right: -0.14em;
+      }
       footer {
         flex-direction: column;
         align-items: flex-start;
@@ -602,19 +641,26 @@
   <div class="axis-line" aria-hidden="true"></div>
   <div id="portal-veil" aria-hidden="true"></div>
 
+  <!-- Top bar -->
   <header>
     <a class="brand-origin" href="https://anrilaran.art" target="_blank" rel="noopener">anrilaran.art ↗</a>
     <span class="status-pill"><span class="status-dot"></span>Slow Web · Static 3D</span>
   </header>
 
   <main>
+    <!-- Hero lockup with full-width hairline divider and motto -->
     <section class="hero" aria-label="SILENTIUM introduction">
-      <h1>SILENTIUM</h1>
+      <div class="hero-brand">
+        <h1>SILENTIUM</h1>
+        <div class="hero-divider" aria-hidden="true"></div>
+        <p class="hero-motto">Silence · Solitude · Stillness</p>
+      </div>
       <p class="hero-sub">
         Quiet architectural spaces in the browser. Walk, listen to the water, watch the light shift across the day. No accounts, no feeds, no noise.
       </p>
     </section>
 
+    <!-- First row: 3 active spaces -->
     <section class="portals" aria-label="Spaces">
       <a class="portal-card active" id="enter-ocean-island" href="./ocean-island.html">
         <div>
@@ -705,6 +751,7 @@
     </section>
   </main>
 
+  <!-- Footer with studio link and patronage popover -->
   <footer>
     <span>© Anri Laran · silentium.anrilaran.art</span>
     <div class="footer-links">
