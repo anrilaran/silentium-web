@@ -9842,6 +9842,461 @@
       return { syncMiyazakiV2Tod, applyMiyazakiV2Quality, updateMiyazakiV2 };
     })();
 
+    // PATCH_MIYAZAKI_SPIRITS_POOL — Translucent Night Spirits (4 Silhouettes · Lake, Shore, Wabune Boat & Go Azumaya)
+    const { syncSpiritsTod, applySpiritsQuality, updateSpirits } = (() => {
+      function createSpRng(seed) {
+        let s = (Math.abs(Math.floor(seed)) % 2147483646) + 1;
+        return function () {
+          s = (s * 16807) % 2147483647;
+          return (s - 1) / 2147483646;
+        };
+      }
+      const spRnd = createSpRng(20261225);
+      const spRange = (min, max) => min + spRnd() * (max - min);
+
+      const spRoot = new THREE.Group();
+      scene.add(spRoot);
+
+      let spTod = currentTod || "sunset";
+      let spQuality = isAndroidDevice ? "low" : "med";
+
+      // 4 distinct procedural LatheGeometry silhouettes (Zero-GC geometry swap on spawn)
+      const SPIRIT_GEOMETRIES = [
+        // 0: Classic cloaked wanderer (1.56m)
+        new THREE.LatheGeometry([
+          new THREE.Vector2(0.35, 0.00), new THREE.Vector2(0.32, 0.16), new THREE.Vector2(0.27, 0.46),
+          new THREE.Vector2(0.23, 0.78), new THREE.Vector2(0.26, 1.02), new THREE.Vector2(0.23, 1.15),
+          new THREE.Vector2(0.11, 1.23), new THREE.Vector2(0.138, 1.33), new THREE.Vector2(0.146, 1.43),
+          new THREE.Vector2(0.095, 1.52), new THREE.Vector2(0.001, 1.56)
+        ], 24),
+        // 1: Traveler in wide sugegasa / kasa straw hat (1.62m)
+        new THREE.LatheGeometry([
+          new THREE.Vector2(0.38, 0.00), new THREE.Vector2(0.33, 0.22), new THREE.Vector2(0.26, 0.56),
+          new THREE.Vector2(0.24, 0.94), new THREE.Vector2(0.27, 1.12), new THREE.Vector2(0.14, 1.24),
+          new THREE.Vector2(0.13, 1.34), new THREE.Vector2(0.42, 1.38), new THREE.Vector2(0.34, 1.45),
+          new THREE.Vector2(0.16, 1.55), new THREE.Vector2(0.001, 1.62)
+        ], 24),
+        // 2: Tall slender mist spirit (1.84m)
+        new THREE.LatheGeometry([
+          new THREE.Vector2(0.28, 0.00), new THREE.Vector2(0.25, 0.24), new THREE.Vector2(0.21, 0.68),
+          new THREE.Vector2(0.19, 1.08), new THREE.Vector2(0.21, 1.34), new THREE.Vector2(0.15, 1.48),
+          new THREE.Vector2(0.09, 1.56), new THREE.Vector2(0.125, 1.66), new THREE.Vector2(0.122, 1.75),
+          new THREE.Vector2(0.075, 1.81), new THREE.Vector2(0.001, 1.84)
+        ], 24),
+        // 3: Low plump forest kami (1.24m)
+        new THREE.LatheGeometry([
+          new THREE.Vector2(0.34, 0.00), new THREE.Vector2(0.40, 0.18), new THREE.Vector2(0.42, 0.42),
+          new THREE.Vector2(0.37, 0.68), new THREE.Vector2(0.28, 0.88), new THREE.Vector2(0.20, 0.98),
+          new THREE.Vector2(0.21, 1.08), new THREE.Vector2(0.17, 1.18), new THREE.Vector2(0.09, 1.22),
+          new THREE.Vector2(0.001, 1.24)
+        ], 24)
+      ];
+      for (let gi = 0; gi < SPIRIT_GEOMETRIES.length; gi++) {
+        SPIRIT_GEOMETRIES[gi].computeVertexNormals();
+      }
+      const spiritGeo = SPIRIT_GEOMETRIES[0];
+
+      // Soft radial base mist wisp under each gliding spirit
+      const spMistTex = (() => {
+        const s = 64, c = document.createElement("canvas");
+        c.width = s; c.height = s;
+        const gCtx = c.getContext("2d");
+        const g = gCtx.createRadialGradient(s * 0.5, s * 0.5, 2, s * 0.5, s * 0.5, s * 0.48);
+        g.addColorStop(0.00, "rgba(196, 222, 250, 0.70)");
+        g.addColorStop(0.42, "rgba(150, 190, 232, 0.28)");
+        g.addColorStop(1.00, "rgba(130, 172, 220, 0.00)");
+        gCtx.fillStyle = g;
+        gCtx.fillRect(0, 0, s, s);
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      })();
+      const spBaseGeo = new THREE.PlaneGeometry(1.18, 1.18);
+      spBaseGeo.rotateX(-Math.PI * 0.5);
+
+      function createSpiritMaterial(seedVal) {
+        return new THREE.ShaderMaterial({
+          transparent: true,
+          depthWrite: false,
+          side: THREE.FrontSide,
+          fog: false,
+          uniforms: {
+            uTime: { value: 0.0 },
+            uOpacity: { value: 0.0 },
+            uSeed: { value: seedVal },
+            uMistColor: { value: new THREE.Color(0x88afd8) },
+            uCoreColor: { value: new THREE.Color(0xdcebff) },
+            uWarmBounce: { value: new THREE.Color(0xf6c28b) }
+          },
+          vertexShader: [
+            "uniform float uTime;",
+            "uniform float uSeed;",
+            "varying float vNormY;",
+            "varying vec3 vLocalPos;",
+            "varying vec3 vNormalView;",
+            "varying vec3 vViewDir;",
+            "void main() {",
+            "  vNormY = clamp(position.y / 1.56, 0.0, 1.0);",
+            "  float hemW = pow(1.0 - vNormY, 1.85);",
+            "  float swayX = sin(uTime * 1.15 + uSeed + position.y * 2.4) * 0.032 * hemW;",
+            "  float swayZ = cos(uTime * 0.92 + uSeed * 1.7 + position.y * 2.1) * 0.026 * hemW;",
+            "  float breathe = 1.0 + sin(uTime * 0.85 + uSeed) * 0.018 * sin(vNormY * 3.14159);",
+            "  vec3 pos = vec3(position.x * breathe + swayX, position.y, position.z * breathe + swayZ);",
+            "  vLocalPos = pos;",
+            "  vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);",
+            "  vNormalView = normalize(normalMatrix * normal);",
+            "  vViewDir = normalize(-mvPos.xyz);",
+            "  gl_Position = projectionMatrix * mvPos;",
+            "}"
+          ].join("\n"),
+          fragmentShader: [
+            "uniform float uTime;",
+            "uniform float uOpacity;",
+            "uniform float uSeed;",
+            "uniform vec3 uMistColor;",
+            "uniform vec3 uCoreColor;",
+            "uniform vec3 uWarmBounce;",
+            "varying float vNormY;",
+            "varying vec3 vLocalPos;",
+            "varying vec3 vNormalView;",
+            "varying vec3 vViewDir;",
+            "void main() {",
+            "  if (uOpacity < 0.004) discard;",
+            "  float ndotv = clamp(abs(dot(normalize(vNormalView), normalize(vViewDir))), 0.0, 1.0);",
+            "  float fresnel = pow(1.0 - ndotv, 1.85);",
+            "  float hemFade = smoothstep(0.0, 0.24, vNormY);",
+            "  float mistWave = 0.88 + 0.12 * sin(vNormY * 14.0 - uTime * 1.4 + uSeed);",
+            "  float headBand = smoothstep(0.77, 0.85, vNormY) * (1.0 - smoothstep(0.92, 0.98, vNormY));",
+            "  float frontFace = smoothstep(0.02, 0.11, vLocalPos.z);",
+            "  float maskSheen = headBand * frontFace * 0.24;",
+            "  vec3 col = mix(uMistColor, uCoreColor, clamp(0.32 + fresnel * 0.56 + maskSheen, 0.0, 1.0));",
+            "  col += uWarmBounce * (1.0 - vNormY) * 0.16;",
+            "  float bodyAlpha = (0.14 + fresnel * 0.46 + maskSheen * 0.22) * hemFade * mistWave;",
+            "  float alpha = clamp(bodyAlpha * uOpacity, 0.0, 0.68);",
+            "  if (alpha < 0.004) discard;",
+            "  gl_FragColor = vec4(col, alpha);",
+            "}"
+          ].join("\n")
+        });
+      }
+
+      // Verified collision-free Lake & Shoreline routes (strictly outside Karesansui gravel & Washitsu)
+      const LAKE_CURVES = [
+        new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-24.0, WATER_LEVEL + 0.04, -17.5),
+          new THREE.Vector3(-11.0, WATER_LEVEL + 0.04, -23.5),
+          new THREE.Vector3(  0.0, WATER_LEVEL + 0.04, -25.8),
+          new THREE.Vector3( 11.0, WATER_LEVEL + 0.04, -24.2),
+          new THREE.Vector3( 23.0, WATER_LEVEL + 0.04, -19.0)
+        ]),
+        new THREE.CatmullRomCurve3([
+          new THREE.Vector3( 22.0, WATER_LEVEL + 0.04, -14.5),
+          new THREE.Vector3( 12.5, WATER_LEVEL + 0.04, -21.5),
+          new THREE.Vector3(  1.5, WATER_LEVEL + 0.04, -29.0),
+          new THREE.Vector3(-10.5, WATER_LEVEL + 0.04, -31.8),
+          new THREE.Vector3(-23.5, WATER_LEVEL + 0.04, -25.5)
+        ]),
+        new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-21.0, WATER_LEVEL + 0.04,   4.5),
+          new THREE.Vector3(-17.5, WATER_LEVEL + 0.04,  -5.0),
+          new THREE.Vector3(-15.5, WATER_LEVEL + 0.04, -14.2),
+          new THREE.Vector3( -9.0, WATER_LEVEL + 0.04, -21.5)
+        ]),
+        new THREE.CatmullRomCurve3([
+          new THREE.Vector3( 21.0, WATER_LEVEL + 0.04,   3.5),
+          new THREE.Vector3( 17.5, WATER_LEVEL + 0.04,  -5.5),
+          new THREE.Vector3( 14.8, WATER_LEVEL + 0.04, -14.5),
+          new THREE.Vector3(  8.5, WATER_LEVEL + 0.04, -22.5)
+        ])
+      ];
+
+      const SHORE_CURVES = [
+        // Western shoreline visit: glides from lake to mossy bank near lantern, bypasses gravel
+        new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-13.8, WATER_LEVEL + 0.04,  -8.8),
+          new THREE.Vector3( -8.8,  0.03,               -7.4),
+          new THREE.Vector3( -5.4,  0.03,               -7.9),
+          new THREE.Vector3( -9.4,  0.03,              -10.2),
+          new THREE.Vector3(-14.2, WATER_LEVEL + 0.04, -13.2)
+        ]),
+        // Rear-east mossy lawn edge behind pavilion
+        new THREE.CatmullRomCurve3([
+          new THREE.Vector3( 14.0, WATER_LEVEL + 0.04,   7.0),
+          new THREE.Vector3(  9.8,  0.03,                8.8),
+          new THREE.Vector3(  7.0,  0.03,               10.3),
+          new THREE.Vector3( 10.6,  0.03,               11.4),
+          new THREE.Vector3( 14.4, WATER_LEVEL + 0.04,  12.4)
+        ])
+      ];
+
+      // Pre-allocated Zero-GC math scratchpad
+      const _spPos = new THREE.Vector3();
+      const _spTan = new THREE.Vector3();
+      const _spLocal = new THREE.Vector3();
+      const _spQuat = new THREE.Quaternion();
+      const _spEuler = new THREE.Euler(0, 0, 0, "YXZ");
+
+      // Zero-GC pool of 3 spirit wanderers
+      const spiritPool = [];
+      for (let i = 0; i < 3; i++) {
+        const grp = new THREE.Group();
+        const bodyMat = createSpiritMaterial(i * 4.17 + 1.3);
+        const bodyMesh = new THREE.Mesh(spiritGeo, bodyMat);
+        grp.add(bodyMesh);
+
+        const baseMat = new THREE.MeshBasicMaterial({
+          map: spMistTex,
+          color: 0x9ec4ec,
+          transparent: true,
+          opacity: 0.0,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending
+        });
+        const baseMesh = new THREE.Mesh(spBaseGeo, baseMat);
+        baseMesh.position.y = 0.03;
+        grp.add(baseMesh);
+
+        grp.visible = false;
+        spRoot.add(grp);
+
+        spiritPool.push({
+          idx: i,
+          grp,
+          bodyMesh,
+          bodyMat,
+          baseMesh,
+          baseMat,
+          state: "IDLE", // IDLE | FADE_IN | ACTIVE | FADE_OUT | DISSOLVE
+          mode: "LAKE",  // LAKE | SHORE | BOAT | AZUMAYA
+          cooldown: i === 0 ? spRange(8.0, 14.0) : (i === 1 ? spRange(52.0, 95.0) : spRange(80.0, 130.0)),
+          phaseTimer: 0.0,
+          fadeInDur: 7.0,
+          fadeOutDur: 8.0,
+          stayDur: 34.0,
+          opacity: 0.0,
+          dissolveRise: 0.0,
+          curve: LAKE_CURVES[0],
+          u: 0.0,
+          uSpeed: 0.012,
+          reverse: false,
+          scaleMult: 0.94 + i * 0.07,
+          seed: i * 3.14 + 0.7
+        });
+      }
+
+      function getSpiritPhaseRules() {
+        if (spTod === "midnight") {
+          return { maxActive: spQuality === "low" ? 1 : 2, alphaCap: 0.95, allowSpecial: true };
+        }
+        if (spTod === "sunset") {
+          return { maxActive: 1, alphaCap: 0.40, allowSpecial: false };
+        }
+        return { maxActive: 0, alphaCap: 0.0, allowSpecial: false };
+      }
+
+      function countActiveSpirits() {
+        let n = 0;
+        for (let i = 0; i < spiritPool.length; i++) {
+          if (spiritPool[i].state !== "IDLE") n++;
+        }
+        return n;
+      }
+
+      function isModeTaken(modeName) {
+        for (let i = 0; i < spiritPool.length; i++) {
+          if (spiritPool[i].state !== "IDLE" && spiritPool[i].mode === modeName) return true;
+        }
+        return false;
+      }
+
+      function spawnSpirit(sp, rules) {
+        let chosenMode = "LAKE";
+        if (rules.allowSpecial) {
+          const roll = spRnd();
+          const distBoat = (boat && boat.position) ? Math.hypot(player.position.x - boat.position.x, player.position.z - boat.position.z) : 0;
+          const canBoat = !isModeTaken("BOAT") && player.surfaceState !== "BOAT" && boat && boat.visual && distBoat > 4.4;
+          const distGo = (typeof GO_SEAT !== "undefined") ? Math.hypot(player.position.x - GO_SEAT.center.x, player.position.z - GO_SEAT.center.z) : 0;
+          const canGo = !isModeTaken("AZUMAYA") && player.surfaceState !== "GO_PLAY" && player.surfaceState !== "RAKING" && typeof GO_SEAT !== "undefined" && distGo > 4.4;
+
+          if (roll < 0.22 && canBoat) chosenMode = "BOAT";
+          else if (roll < 0.42 && canGo) chosenMode = "AZUMAYA";
+          else if (roll < 0.64 && !isModeTaken("SHORE")) chosenMode = "SHORE";
+          else chosenMode = "LAKE";
+        }
+
+        sp.mode = chosenMode;
+        sp.state = "FADE_IN";
+        sp.phaseTimer = 0.0;
+        sp.fadeInDur = spRange(6.0, 8.2);
+        sp.fadeOutDur = spRange(7.0, 9.2);
+        sp.opacity = 0.0;
+        sp.dissolveRise = 0.0;
+        sp.scaleMult = spRange(0.92, 1.08);
+        // Pick one of the 4 distinct silhouettes on every spawn
+        const nextGeoIdx = Math.floor(spRnd() * SPIRIT_GEOMETRIES.length);
+        sp.bodyMesh.geometry = SPIRIT_GEOMETRIES[nextGeoIdx];
+
+        if (chosenMode === "BOAT" || chosenMode === "AZUMAYA") {
+          sp.stayDur = spRange(28.0, 48.0);
+          sp.bodyMesh.scale.set(sp.scaleMult * 0.92, sp.scaleMult * 0.68, sp.scaleMult * 0.92);
+          sp.baseMesh.visible = false;
+        } else {
+          const pool = chosenMode === "SHORE" ? SHORE_CURVES : LAKE_CURVES;
+          sp.curve = pool[Math.floor(spRnd() * pool.length)];
+          sp.reverse = spRnd() > 0.5;
+          sp.u = sp.reverse ? 1.0 : 0.0;
+          const curveLen = Math.max(12.0, sp.curve.getLength());
+          const worldSpd = chosenMode === "SHORE" ? spRange(0.24, 0.34) : spRange(0.28, 0.42);
+          sp.uSpeed = worldSpd / curveLen;
+          sp.bodyMesh.scale.set(sp.scaleMult, sp.scaleMult, sp.scaleMult);
+          sp.baseMesh.visible = true;
+        }
+
+        sp.grp.visible = true;
+      }
+
+      function finishSpirit(sp) {
+        sp.state = "IDLE";
+        sp.opacity = 0.0;
+        sp.bodyMat.uniforms.uOpacity.value = 0.0;
+        sp.baseMat.opacity = 0.0;
+        sp.grp.visible = false;
+        sp.cooldown = spTod === "midnight" ? spRange(45.0, 110.0) : spRange(70.0, 130.0);
+      }
+
+      function syncSpiritsTod(todKey, preset) {
+        spTod = todKey;
+        const isNight = todKey === "midnight";
+        const mistHex = isNight ? 0x8cb4df : 0xb99fa8;
+        const coreHex = isNight ? 0xe0efff : 0xf4e3db;
+        for (let i = 0; i < spiritPool.length; i++) {
+          const sp = spiritPool[i];
+          sp.bodyMat.uniforms.uMistColor.value.setHex(mistHex);
+          sp.bodyMat.uniforms.uCoreColor.value.setHex(coreHex);
+          sp.baseMat.color.setHex(mistHex);
+          if (todKey === "day" || todKey === "sunrise") {
+            if (sp.state !== "IDLE") sp.state = "DISSOLVE";
+          }
+        }
+        if (isNight && spiritPool[0].state === "IDLE") {
+          spiritPool[0].cooldown = Math.min(spiritPool[0].cooldown, spRange(7.0, 12.0));
+        }
+      }
+
+      function applySpiritsQuality(level) {
+        spQuality = (isAndroidDevice && level === "max") ? "med" : level;
+      }
+
+      function updateSpirits(dt, elapsed) {
+        const rules = getSpiritPhaseRules();
+
+        for (let i = 0; i < spiritPool.length; i++) {
+          const sp = spiritPool[i];
+          sp.bodyMat.uniforms.uTime.value = elapsed;
+
+          if (sp.state === "IDLE") {
+            if (rules.maxActive <= 0) continue;
+            sp.cooldown -= dt;
+            if (sp.cooldown <= 0 && countActiveSpirits() < rules.maxActive) {
+              spawnSpirit(sp, rules);
+            }
+            continue;
+          }
+
+          // Immediate gentle dissolve if switched to daytime or player enters boat / Go / approaches < 3.5m
+          if (rules.maxActive <= 0 && sp.state !== "DISSOLVE") {
+            sp.state = "DISSOLVE";
+          }
+          if (sp.mode === "BOAT" && player.surfaceState === "BOAT" && sp.state !== "DISSOLVE") {
+            sp.state = "DISSOLVE";
+          }
+          if (sp.mode === "AZUMAYA" && (player.surfaceState === "GO_PLAY" || player.surfaceState === "RAKING") && sp.state !== "DISSOLVE") {
+            sp.state = "DISSOLVE";
+          }
+
+          // 1. Update world transform according to scenario
+          if (sp.mode === "BOAT" && boat && boat.visual && boat.group) {
+            boat.group.updateMatrixWorld(true);
+            _spLocal.set(0.0, 0.365 + sp.dissolveRise, -0.74);
+            _spLocal.applyMatrix4(boat.visual.matrixWorld);
+            sp.grp.position.copy(_spLocal);
+            boat.visual.getWorldQuaternion(_spQuat);
+            sp.grp.quaternion.copy(_spQuat);
+          } else if (sp.mode === "AZUMAYA" && typeof GO_SEAT !== "undefined") {
+            const swayBob = Math.sin(elapsed * 0.72 + sp.seed) * 0.012;
+            sp.grp.position.set(GO_SEAT.center.x, GO_SEAT.center.y + 0.125 + swayBob + sp.dissolveRise, GO_SEAT.center.z - 0.62);
+            sp.grp.rotation.set(0.06 + Math.sin(elapsed * 0.55 + sp.seed) * 0.02, Math.sin(elapsed * 0.34 + sp.seed) * 0.08, 0.0);
+          } else {
+            const dir = sp.reverse ? -1.0 : 1.0;
+            const speedScale = sp.state === "DISSOLVE" ? 0.25 : 1.0;
+            sp.u = THREE.MathUtils.clamp(sp.u + dir * sp.uSpeed * speedScale * dt, 0.0, 1.0);
+            sp.curve.getPointAt(sp.u, _spPos);
+            sp.curve.getTangentAt(sp.u, _spTan);
+            if (sp.reverse) _spTan.negate();
+
+            const glideBob = Math.sin(elapsed * 0.95 + sp.seed) * 0.045;
+            sp.grp.position.set(_spPos.x, _spPos.y + glideBob + sp.dissolveRise, _spPos.z);
+            _spEuler.set(0.0, Math.atan2(_spTan.x, _spTan.z), Math.sin(elapsed * 0.78 + sp.seed) * 0.025);
+            sp.grp.quaternion.setFromEuler(_spEuler);
+
+            const nearEnd = sp.reverse ? (sp.u <= 0.14) : (sp.u >= 0.86);
+            if (sp.state === "ACTIVE" && nearEnd) {
+              sp.state = "FADE_OUT";
+            }
+          }
+
+          // Proximity shyness: approaching closer than 3.5m softly melts spirit into mist
+          if (sp.state === "FADE_IN" || sp.state === "ACTIVE") {
+            const distP = Math.hypot(player.position.x - sp.grp.position.x, player.position.z - sp.grp.position.z);
+            if (distP < 3.5) {
+              sp.state = "DISSOLVE";
+            }
+          }
+
+          // 2. Opacity state machine (smooth fade-in, serene stay, soft fade-out)
+          if (sp.state === "FADE_IN") {
+            sp.opacity = Math.min(1.0, sp.opacity + dt / sp.fadeInDur);
+            if (sp.opacity >= 1.0) {
+              sp.state = "ACTIVE";
+              sp.phaseTimer = 0.0;
+            }
+          } else if (sp.state === "ACTIVE") {
+            sp.phaseTimer += dt;
+            if ((sp.mode === "BOAT" || sp.mode === "AZUMAYA") && sp.phaseTimer >= sp.stayDur) {
+              sp.state = "FADE_OUT";
+            }
+          } else if (sp.state === "FADE_OUT") {
+            sp.opacity = Math.max(0.0, sp.opacity - dt / sp.fadeOutDur);
+            if (sp.opacity <= 0.002) {
+              finishSpirit(sp);
+              continue;
+            }
+          } else if (sp.state === "DISSOLVE") {
+            sp.opacity = Math.max(0.0, sp.opacity - dt / 2.6);
+            sp.dissolveRise += dt * 0.085;
+            if (sp.opacity <= 0.002) {
+              finishSpirit(sp);
+              continue;
+            }
+          }
+
+          const shimmer = 0.92 + 0.08 * Math.sin(elapsed * 0.68 + sp.seed);
+          const effOp = sp.opacity * rules.alphaCap * shimmer;
+          sp.bodyMat.uniforms.uOpacity.value = effOp;
+          if (sp.baseMesh.visible) {
+            sp.baseMat.opacity = effOp * 0.28;
+            const bSc = 0.92 + 0.10 * Math.sin(elapsed * 0.8 + sp.seed);
+            sp.baseMesh.scale.set(bSc, 1.0, bSc);
+          }
+        }
+      }
+
+      syncSpiritsTod(currentTod, DYGNET_PRESETS[currentTod]);
+      applySpiritsQuality(isAndroidDevice ? "low" : "med");
+
+      return { syncSpiritsTod, applySpiritsQuality, updateSpirits };
+    })();
+
     // PATCH_WEATHER_MODULE_CORE — Clear / Rain / Auto Weather Engine (Sunshower Day, Drizzle Rise/Dusk, Clear Starry Night)
     const { setWeatherMode, cycleWeatherMode, syncWeatherTod, applyWeatherQuality, updateWeather } = (() => {
       const wRoot = new THREE.Group();
@@ -11533,6 +11988,8 @@
       syncMiyazakiTod(todKey, p);
       // PATCH_MIYAZAKI_V2_TOD_SYNC
       syncMiyazakiV2Tod(todKey, p);
+      // PATCH_MIYAZAKI_SPIRITS_TOD_SYNC
+      syncSpiritsTod(todKey, p);
 
       const labelStr = isLiveTodMode ? `Live · ${getLiveTodFromClock().clockStr}` : p.label;
       document.getElementById('tod-label').textContent = labelStr;
@@ -11577,6 +12034,8 @@
       applyMiyazakiQuality(level);
       // PATCH_MIYAZAKI_V2_QUALITY_SYNC
       applyMiyazakiV2Quality(level);
+      // PATCH_MIYAZAKI_SPIRITS_QUALITY_SYNC
+      applySpiritsQuality(level);
       // PATCH_WEATHER_QUALITY_SYNC
       applyWeatherQuality(level);
       starMat.uniforms.uPixelRatio.value = renderer.getPixelRatio();
@@ -12495,6 +12954,8 @@
       updateMiyazaki(dt, elapsed);
       // PATCH_MIYAZAKI_V2_ANIM_SYNC
       updateMiyazakiV2(dt, elapsed);
+      // PATCH_MIYAZAKI_SPIRITS_ANIM_SYNC
+      updateSpirits(dt, elapsed);
       // PATCH_WEATHER_ANIM_SYNC
       updateWeather(dt, elapsed);
       // PATCH_I1_ZENITH_CLOUDS_ANIM
