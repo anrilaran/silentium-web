@@ -2015,6 +2015,139 @@
         gap: 4px;
       }
     }
+    /* === PATCH_OCEAN_HUD_HOME_STYLE: Unified Home button (High Mist / Zen Garden parity) === */
+    #hud .hud-icon-btn {
+      border-radius: 8px;
+    }
+    #btn-hud-home.hud-home-btn {
+      background: rgba(255, 138, 42, 0.16);
+      border: 1px solid rgba(246, 194, 139, 0.58);
+      color: #f6c28b;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      box-shadow: 0 0 10px rgba(255, 145, 48, 0.14);
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    #btn-hud-home.hud-home-btn:hover {
+      background: rgba(255, 145, 48, 0.28);
+      border-color: #f6c28b;
+      color: #fff2e0;
+    }
+    @media (max-width: 480px) {
+      #btn-hud-home.hud-home-btn {
+        padding: 0 8px;
+        font-size: 10.5px;
+      }
+    }
+
+    /* === PATCH_OCEAN_BATTLESHIP_CSS: Tabletop 10x10 Controls & Result Card === */
+    #bs-bar {
+      position: fixed; bottom: 22px; left: 50%;
+      transform: translate(-50%, 14px); z-index: 27;
+      display: flex; align-items: center; gap: 10px;
+      padding: 7px 10px 7px 14px; border-radius: 9999px;
+      background: rgba(13, 17, 24, 0.88);
+      border: 1px solid rgba(246, 194, 139, 0.30);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.24s ease;
+      max-width: 96vw;
+    }
+    #bs-bar.visible { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+    .bs-status-wrap, .bs-actions-row { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    #bs-led {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #f6c28b; box-shadow: 0 0 8px rgba(246, 194, 139, 0.85);
+      flex-shrink: 0; transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    #bs-led.ai-turn { background: #38bdf8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.85); }
+    #bs-led.win { background: #34d399; box-shadow: 0 0 8px rgba(52, 211, 153, 0.9); }
+    #bs-led.lose { background: #f87171; box-shadow: 0 0 8px rgba(248, 113, 113, 0.85); }
+    #bs-status-label {
+      font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #f3f6fb; white-space: nowrap;
+    }
+    #bs-fleet-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px; color: #cbd5e1;
+      padding: 2px 8px; border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      white-space: nowrap;
+    }
+    .bs-diff-group {
+      display: flex; align-items: center; gap: 3px; padding: 2px;
+      border-radius: 9999px; background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    .bs-diff-btn {
+      padding: 4px 9px; border-radius: 9999px; border: none;
+      background: transparent; color: #9aa7ba;
+      font-size: 10px; font-weight: 600; letter-spacing: 0.04em;
+      text-transform: uppercase; cursor: pointer; white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .bs-diff-btn:hover { color: #ffffff; }
+    .bs-diff-btn.active {
+      background: rgba(246, 194, 139, 0.24); color: #fff4e6;
+      box-shadow: inset 0 0 0 1px rgba(246, 194, 139, 0.55);
+    }
+    .bs-btn {
+      padding: 6px 12px; border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.10); color: #eef2f7;
+      font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap;
+      transition: background 0.16s ease, transform 0.12s ease;
+    }
+    .bs-btn:hover { background: rgba(255, 255, 255, 0.20); }
+    .bs-btn.primary { background: #ffffff; color: #111317; border-color: rgba(255, 255, 255, 0.92); }
+    .bs-btn.primary:hover { background: #f1f5f9; }
+    .bs-btn:active { transform: scale(0.96); }
+    .bs-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+    #bs-result-card {
+      position: fixed; top: 72px; left: 50%;
+      transform: translate(-50%, -14px); z-index: 28;
+      min-width: 280px; max-width: min(92vw, 390px);
+      padding: 15px 18px 16px; border-radius: 16px;
+      background: rgba(11, 15, 22, 0.93);
+      border: 1px solid rgba(246, 194, 139, 0.36);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.54);
+      text-align: center; opacity: 0; pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.24s ease, border-color 0.24s ease;
+    }
+    #bs-result-card.visible { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+    #bs-result-card.mode-victory { border-color: rgba(52, 211, 153, 0.62); }
+    #bs-result-card.mode-defeat { border-color: rgba(248, 113, 113, 0.50); }
+    .bs-res-head { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 6px; }
+    #bs-res-led { width: 9px; height: 9px; border-radius: 50%; background: #f6c28b; box-shadow: 0 0 10px rgba(246, 194, 139, 0.85); }
+    #bs-result-card.mode-victory #bs-res-led { background: #34d399; box-shadow: 0 0 10px rgba(52, 211, 153, 0.9); }
+    #bs-result-card.mode-defeat #bs-res-led { background: #f87171; box-shadow: 0 0 9px rgba(248, 113, 113, 0.85); }
+    #bs-res-title { font-size: 13px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: #f8fafc; }
+    #bs-res-sub { font-size: 11.5px; color: #cbd5e1; line-height: 1.48; margin-bottom: 13px; }
+    .bs-res-actions { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    #canvas-container.bs-hover { cursor: crosshair !important; }
+    body.astral-mode #bs-bar, body.astral-mode #bs-result-card,
+    body.binocular-mode #bs-bar, body.binocular-mode #bs-result-card,
+    body.mini-dock-mode #bs-bar, body.mini-dock-mode #bs-result-card { display: none !important; }
+    @media (max-width: 860px) {
+      #bs-bar {
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        flex-wrap: wrap; justify-content: center;
+        row-gap: 6px; column-gap: 7px; border-radius: 16px;
+        width: calc(100vw - 16px); max-width: 420px; padding: 8px 10px;
+        backdrop-filter: none; -webkit-backdrop-filter: none;
+      }
+      #bs-status-label { font-size: 9.5px; letter-spacing: 0.05em; }
+      .bs-actions-row { width: 100%; justify-content: center; flex-wrap: nowrap; gap: 6px; }
+      .bs-actions-row .bs-btn { padding: 5px 10px; font-size: 10.5px; }
+      #bs-result-card { top: calc(max(12px, env(safe-area-inset-top, 0px)) + 52px); width: calc(100vw - 24px); max-width: 360px; }
+    }
   </style>
 
   <!-- Надёжный CDN jsDelivr -->
@@ -2052,7 +2185,7 @@
         <span id="hud-phase-chip">Siesta</span>
       </div>
       <div class="hud-head-actions">
-        <a class="hud-icon-btn" id="btn-hud-home" href="./index.html" title="Back to SILENTIUM">←</a>
+        <a class="hud-icon-btn hud-home-btn" id="btn-hud-home" href="./index.html" title="Back to SILENTIUM">Home</a>
         <button class="hud-icon-btn" id="btn-mini-window" type="button" title="Floating mini-window over other tabs (P)">Mini</button>
         <button class="hud-icon-btn" id="btn-fullscreen" type="button" title="Fullscreen mode (F)">Full</button>
         <button class="hud-icon-btn" id="btn-hud-help" type="button" title="Controls &amp; hotkeys">?</button>
@@ -2246,6 +2379,7 @@
         <button class="roof-btn active" id="btn-roof-lamp" type="button">Lamp · On</button>
         <button class="roof-btn" id="btn-roof-sofa" type="button">Lounge Sofa</button>
         <button class="roof-btn" id="btn-roof-bino" type="button">Binoculars</button>
+        <button class="roof-btn" id="btn-roof-bs" type="button">Battleship</button>
         <div id="roof-zoom-wrap" hidden>
           <button class="roof-btn" id="btn-bino-minus" type="button" title="Zoom out">−</button>
           <span id="roof-zoom-val">2.5×</span>
@@ -2277,6 +2411,36 @@
     </div>
   </div>
 
+  <!-- PATCH_OCEAN_BATTLESHIP_UI -->
+  <div id="bs-bar" aria-label="Sea Battle 10x10 Controls">
+    <div class="bs-status-wrap">
+      <span id="bs-led"></span>
+      <span id="bs-status-label">Sea Battle · Your Shot</span>
+      <span id="bs-fleet-badge" title="Remaining ships (You / AI)">Ships 10·10</span>
+    </div>
+    <div class="bs-diff-group" id="bs-diff-group" role="group" aria-label="Sea Battle AI Difficulty">
+      <button class="bs-diff-btn" data-bslevel="calm" type="button">Calm</button>
+      <button class="bs-diff-btn active" data-bslevel="classic" type="button">Classic</button>
+      <button class="bs-diff-btn" data-bslevel="master" type="button">Master</button>
+    </div>
+    <div class="bs-actions-row">
+      <button class="bs-btn" id="btn-bs-shuffle" type="button" title="Shuffle your fleet layout">Shuffle</button>
+      <button class="bs-btn" id="btn-bs-reset" type="button">New Game</button>
+      <button class="bs-btn primary" id="btn-bs-stand" type="button">Stand Up</button>
+    </div>
+  </div>
+
+  <div id="bs-result-card" aria-live="polite">
+    <div class="bs-res-head">
+      <span id="bs-res-led"></span>
+      <span id="bs-res-title">Sea Battle · Victory</span>
+    </div>
+    <div id="bs-res-sub">All enemy vessels sunk across the calm horizon.</div>
+    <div class="bs-res-actions">
+      <button class="bs-btn primary" id="btn-bs-res-new" type="button">New Game</button>
+      <button class="bs-btn" id="btn-bs-res-stand" type="button">Stand Up</button>
+    </div>
+  </div>
   <div id="toast">Notification</div>
 
   <!-- Предварительный перехватчик ошибок и сторожевой таймер загрузки -->
@@ -2325,7 +2489,7 @@
     const container = document.getElementById('canvas-container');
 
     // Изоляция UI-панелей: клики и перетаскивание ползунка громкости не утекают в обзор камеры
-    ['hud', 'hud-help-pop', 'door-bar', 'sit-bar', 'boat-bar', 'meditation-bar', 'astral-exit-bar', 'roof-bar', 'radio-bar', 'ambient-bar', 'dygnet-bar', 'util-bar', 'mini-dock-bar'].forEach(id => {
+    ['hud', 'hud-help-pop', 'door-bar', 'sit-bar', 'boat-bar', 'meditation-bar', 'astral-exit-bar', 'roof-bar', 'bs-bar', 'bs-result-card', 'radio-bar', 'ambient-bar', 'dygnet-bar', 'util-bar', 'mini-dock-bar'].forEach(id => {
       const el = document.getElementById(id);
       if (!el) return;
       ['mousedown', 'mouseup', 'mousemove', 'touchstart', 'touchmove', 'touchend'].forEach(evt => {
@@ -5980,6 +6144,7 @@
         updateBoatBarUI();
         updateMeditationBarUI();
         updateRoofBarUI();
+        if (typeof updateBattleshipUI === "function") updateBattleshipUI();
       }
 
       // --- 10. ИНДИКАТОР ТЕЛЕПОРТАЦИИ ---
@@ -6097,7 +6262,7 @@
       }
 
       function stepSurfaceStateMachine(pos, prevZ) {
-        if (player.surfaceState === 'SITTING' || player.surfaceState === 'BOAT' || player.surfaceState === 'MEDITATING' || player.surfaceState === 'HALL_SOFA' || player.surfaceState === 'ASTRAL' || player.surfaceState === 'ASTRAL_ENTER' || player.surfaceState === 'ASTRAL_EXIT' || player.surfaceState === 'ROOF_SITTING' || player.surfaceState === 'BINOCULAR') {
+        if (player.surfaceState === 'SITTING' || player.surfaceState === 'BOAT' || player.surfaceState === 'MEDITATING' || player.surfaceState === 'HALL_SOFA' || player.surfaceState === 'ASTRAL' || player.surfaceState === 'ASTRAL_ENTER' || player.surfaceState === 'ASTRAL_EXIT' || player.surfaceState === 'ROOF_SITTING' || player.surfaceState === 'BINOCULAR' || player.surfaceState === 'BATTLESHIP') {
           return;
         }
 
@@ -9524,6 +9689,1151 @@
 
       buildHybridRoofLounge();
 
+      // PATCH_OCEAN_BATTLESHIP_POOL — Variant A (Right-Back Roof Corner): Pebble Oak Table, 2 Suede Beanbags & 10x10 Sea Battle
+      const BS_ZONE = {
+        table: { x: 2.28, z: 1.52, halfX: 0.46, halfZ: 0.68, topY: 0.33 },
+        bean1: { x: 1.12, z: 1.52, radius: 0.46 },
+        bean2: { x: 3.44, z: 1.52, radius: 0.46 },
+        standPos: new THREE.Vector3(1.38, ROOF_Y + EYE_HEIGHT, 0.28),
+        baseYaw: -Math.PI * 0.5,
+        basePitch: -0.78
+      };
+      const bsEntryMeshes = [];
+
+      const {
+        enterBattleship,
+        exitBattleship,
+        onBattleshipArrived,
+        stepBattleshipSeatedPos,
+        clampBattleshipAngles,
+        handleBattleshipTap,
+        updateBattleshipHover,
+        updateBattleshipUI,
+        updateBattleship
+      } = (() => {
+        const N = 10;
+        const CELL_COUNT = N * N;
+        const FLEET_SIZES = [4, 3, 3, 2, 2, 2, 1, 1, 1, 1];
+        const BOARD_SIZE = 0.38;
+        const CELL_SIZE = BOARD_SIZE / N;
+        const LEFT_BX = -0.228;  // Player fleet (left side from Beanbag 1)
+        const RIGHT_BX = 0.228;  // Enemy waters (right side from Beanbag 1)
+        const BOARD_Y = 0.022;
+
+        // ---------------------------------------------------------------------
+        // 1. PROCEDURAL TEXTURES (SUEDE FABRIC, OAK TABLE, NAVAL 10x10 GRID)
+        // ---------------------------------------------------------------------
+        function createSuedeFabricTextures(baseHex, darkHex, lightHex, seedInit) {
+          const size = 256;
+          const cCol = document.createElement("canvas");
+          cCol.width = size; cCol.height = size;
+          const gCol = cCol.getContext("2d");
+          const cBmp = document.createElement("canvas");
+          cBmp.width = size; cBmp.height = size;
+          const gBmp = cBmp.getContext("2d");
+
+          let seed = seedInit;
+          const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+
+          gCol.fillStyle = baseHex;
+          gCol.fillRect(0, 0, size, size);
+          gBmp.fillStyle = "#808080";
+          gBmp.fillRect(0, 0, size, size);
+
+          // Soft brushed-suede nap clouds (gives organic velvet tone variation)
+          for (let i = 0; i < 160; i++) {
+            const x = rnd() * size, y = rnd() * size, r = 10 + rnd() * 28;
+            const isLight = rnd() > 0.48;
+            const grad = gCol.createRadialGradient(x, y, 1, x, y, r);
+            grad.addColorStop(0, isLight ? lightHex : darkHex);
+            grad.addColorStop(1, "rgba(0,0,0,0)");
+            gCol.globalAlpha = 0.14 + rnd() * 0.10;
+            gCol.fillStyle = grad;
+            gCol.fillRect(x - r, y - r, r * 2, r * 2);
+
+            const bGrad = gBmp.createRadialGradient(x, y, 1, x, y, r);
+            bGrad.addColorStop(0, isLight ? "rgba(168,168,168,0.18)" : "rgba(88,88,88,0.18)");
+            bGrad.addColorStop(1, "rgba(128,128,128,0)");
+            gBmp.fillStyle = bGrad;
+            gBmp.fillRect(x - r, y - r, r * 2, r * 2);
+          }
+          gCol.globalAlpha = 1.0;
+
+          // Fine tactile suede micro-grain
+          for (let i = 0; i < 9500; i++) {
+            const px = rnd() * size, py = rnd() * size;
+            const bright = rnd() > 0.5;
+            gCol.fillStyle = bright ? "rgba(255,248,240,0.055)" : "rgba(24,16,12,0.065)";
+            gCol.fillRect(px, py, 1.6, 1.6);
+            const bv = bright ? (138 + Math.floor(rnd() * 34)) : (92 + Math.floor(rnd() * 30));
+            gBmp.fillStyle = "rgb(" + bv + "," + bv + "," + bv + ")";
+            gBmp.fillRect(px, py, 1.6, 1.6);
+          }
+
+          const mapTex = new THREE.CanvasTexture(cCol);
+          mapTex.wrapS = mapTex.wrapT = THREE.RepeatWrapping;
+          mapTex.repeat.set(3, 3);
+          mapTex.colorSpace = THREE.SRGBColorSpace;
+          mapTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+
+          const bumpTex = new THREE.CanvasTexture(cBmp);
+          bumpTex.wrapS = bumpTex.wrapT = THREE.RepeatWrapping;
+          bumpTex.repeat.set(3, 3);
+          return { mapTex, bumpTex };
+        }
+
+        function createNavalGridTexture(titleText, accentHex) {
+          const s = 512;
+          const c = document.createElement("canvas");
+          c.width = s; c.height = s;
+          const g = c.getContext("2d");
+          const bg = g.createRadialGradient(s * 0.5, s * 0.5, 24, s * 0.5, s * 0.5, s * 0.72);
+          bg.addColorStop(0.0, "#153247");
+          bg.addColorStop(1.0, "#0b1a28");
+          g.fillStyle = bg;
+          g.fillRect(0, 0, s, s);
+
+          const step = s / N;
+          g.strokeStyle = "rgba(196, 224, 246, 0.34)";
+          g.lineWidth = 1.6;
+          for (let i = 0; i <= N; i++) {
+            const p = i * step;
+            g.beginPath(); g.moveTo(p, 0); g.lineTo(p, s); g.stroke();
+            g.beginPath(); g.moveTo(0, p); g.lineTo(s, p); g.stroke();
+          }
+          g.strokeStyle = accentHex;
+          g.lineWidth = 4.5;
+          g.strokeRect(2, 2, s - 4, s - 4);
+
+          // Crisp subtle corner coordinate labels (A-J, 1-10)
+          g.fillStyle = "rgba(232, 242, 252, 0.42)";
+          g.font = "600 13px system-ui, sans-serif";
+          g.textAlign = "left";
+          g.textBaseline = "top";
+          const cols = "ABCDEFGHIJ";
+          for (let i = 0; i < N; i++) {
+            g.fillText(cols[i], i * step + 4, 3);
+            if (i > 0) g.fillText(String(i + 1), 4, i * step + 3);
+          }
+          // Subtle centered watermark
+          g.fillStyle = "rgba(255, 245, 232, 0.08)";
+          g.font = "600 22px system-ui, sans-serif";
+          g.textAlign = "center";
+          g.textBaseline = "middle";
+          g.fillText(titleText, s * 0.5, s * 0.5);
+
+          const tex = new THREE.CanvasTexture(c);
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+          return tex;
+        }
+
+        // ---------------------------------------------------------------------
+        // 2. 3D SCULPTED FURNITURE: 2 SUEDE BEANBAGS + OVAL PEBBLE OAK TABLE
+        // ---------------------------------------------------------------------
+        const suedeTerracotta = createSuedeFabricTextures("#b86036", "#7a3619", "#d68256", 64123);
+        const suedeBeige = createSuedeFabricTextures("#bca287", "#856c54", "#dac4aa", 75231);
+
+        function createBeanbagGeometry() {
+          const geo = new THREE.SphereGeometry(1.0, 44, 34);
+          const pos = geo.attributes.position;
+          const colors = new Float32Array(pos.count * 3);
+          for (let i = 0; i < pos.count; i++) {
+            const ux = pos.getX(i);
+            const uy = pos.getY(i);
+            const uz = pos.getZ(i);
+            const ny = (uy + 1.0) * 0.5;
+            const absX = Math.abs(ux);
+
+            // Grounded wide cushion silhouette (flat resting bottom + plump lower belly)
+            const belly = 1.0 + Math.sin(Math.pow(ny, 0.72) * Math.PI) * 0.19;
+            const rearBroad = 1.0 + THREE.MathUtils.smoothstep(-uz, -0.15, 0.85) * 0.07;
+            let sx = ux * 0.375 * belly * rearBroad;
+            let sz = uz * 0.395 * belly;
+
+            // Flat floor contact on bottom pole, steep curved rise into plush chair volume
+            const baseLift = THREE.MathUtils.smoothstep(ny, 0.02, 0.16);
+            let sy = Math.pow(ny, 0.82) * 0.52 * baseLift;
+
+            // Tall, broad, softly reclined backrest toward -Z (reference silhouette)
+            const backRise = THREE.MathUtils.smoothstep(-uz, -0.05, 0.86) * THREE.MathUtils.smoothstep(ny, 0.18, 0.92);
+            sy += backRise * 0.24;
+            // Slight backward slouch of upper backrest
+            sz -= backRise * THREE.MathUtils.smoothstep(ny, 0.50, 0.96) * 0.045;
+
+            // Plush wrap-around side bolsters / armrests curving from backrest to front seat lip
+            const armWave = THREE.MathUtils.smoothstep(absX, 0.28, 0.82) * Math.exp(-Math.pow((uz + 0.04) / 0.62, 2.0)) * THREE.MathUtils.smoothstep(ny, 0.22, 0.78);
+            sy += armWave * 0.095;
+
+            // Thick rounded front cushion lip (+Z) supporting knees
+            const frontLip = THREE.MathUtils.smoothstep(uz, 0.24, 0.82) * Math.exp(-Math.pow(ux / 0.78, 2.0)) * THREE.MathUtils.smoothstep(ny, 0.24, 0.75);
+            sy += frontLip * 0.055;
+
+            // Deep sculpted bucket seat cavity centered inside the bolsters
+            const seatDistX = ux / 0.50;
+            const seatDistZ = (uz - 0.08) / 0.44;
+            const seatPocket = Math.exp(-(seatDistX * seatDistX + seatDistZ * seatDistZ)) * THREE.MathUtils.smoothstep(uy, 0.05, 0.68);
+            sy -= seatPocket * 0.265;
+
+            // Characteristic stitched panel seam grooves (diagonal side gusset + backrest crease)
+            const diagSeamDist = Math.abs((absX - 0.54) + (uz - 0.08) * 0.58 - (ny - 0.42) * 0.45);
+            const diagSeam = Math.exp(-Math.pow(diagSeamDist / 0.038, 2.0)) * THREE.MathUtils.smoothstep(ny, 0.14, 0.82) * THREE.MathUtils.smoothstep(absX, 0.30, 0.65);
+            const backBendSeam = Math.exp(-Math.pow((uz + 0.24) / 0.065, 2.0)) * Math.exp(-Math.pow(ux / 0.55, 2.0)) * THREE.MathUtils.smoothstep(uy, 0.18, 0.72);
+            const seamIndent = (diagSeam * 0.011 + backBendSeam * 0.014);
+
+            // Natural radiating suede creases inside seat bucket & inner backrest
+            const angSeat = Math.atan2(ux, uz - 0.06);
+            const radialCrease = (Math.sin(angSeat * 7.0 + uz * 3.2) * 0.0085 + Math.cos(ux * 11.0 - uz * 9.0) * 0.0055) * (0.25 + seatPocket * 1.15 + backRise * 0.45);
+            const radialPush = 1.0 - diagSeam * 0.022 + radialCrease * 0.75;
+
+            const finalY = Math.max(0.0, sy - seamIndent + radialCrease);
+            pos.setXYZ(i, sx * radialPush, finalY, sz * radialPush);
+
+            // Bake soft fabric ambient occlusion (deeper seat, floor rim, stitched seams) + subtle suede crest sheen
+            let shade = 1.0;
+            shade -= seatPocket * 0.24;
+            shade -= (1.0 - THREE.MathUtils.smoothstep(finalY, 0.0, 0.11)) * 0.22;
+            shade -= (diagSeam * 0.14 + backBendSeam * 0.12);
+            shade += (armWave + frontLip) * 0.06;
+            shade += radialCrease * 5.2;
+            shade = THREE.MathUtils.clamp(shade, 0.62, 1.08);
+            colors[i * 3] = shade;
+            colors[i * 3 + 1] = shade;
+            colors[i * 3 + 2] = shade;
+          }
+          geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+          geo.computeVertexNormals();
+          return geo;
+        }
+
+        const sharedBeanbagGeo = createBeanbagGeometry();
+
+        function buildBeanbagMesh(x, z, rotY, suedePack, tabColorHex) {
+          const grp = new THREE.Group();
+          grp.position.set(x, 0, z);
+          grp.rotation.y = rotY;
+
+          const mat = new THREE.MeshStandardMaterial({
+            map: suedePack.mapTex,
+            bumpMap: suedePack.bumpTex,
+            bumpScale: 0.016,
+            vertexColors: true,
+            roughness: 0.96,
+            metalness: 0.0
+          });
+          const body = new THREE.Mesh(sharedBeanbagGeo, mat);
+          body.castShadow = true;
+          body.receiveShadow = true;
+          body.userData = { isBattleshipEntry: true };
+          grp.add(body);
+          bsEntryMeshes.push(body);
+
+          // Wide, low-profile folded suede carry strap tucked flush into backrest crest (matches reference)
+          const tabMat = new THREE.MeshStandardMaterial({
+            color: tabColorHex,
+            bumpMap: suedePack.bumpTex,
+            bumpScale: 0.010,
+            roughness: 0.95,
+            metalness: 0.0
+          });
+          const tabCurve = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(-0.052, 0.625, -0.225),
+            new THREE.Vector3(-0.036, 0.668, -0.242),
+            new THREE.Vector3( 0.000, 0.674, -0.246),
+            new THREE.Vector3( 0.036, 0.668, -0.242),
+            new THREE.Vector3( 0.052, 0.625, -0.225)
+          ]);
+          const tabGeo = new THREE.TubeGeometry(tabCurve, 16, 0.016, 8, false);
+          const tabMesh = new THREE.Mesh(tabGeo, tabMat);
+          tabMesh.scale.set(1.0, 1.0, 0.58);
+          tabMesh.castShadow = true;
+          grp.add(tabMesh);
+
+          roofFurnitureLayer.add(grp);
+          return grp;
+        }
+
+        // Beanbag 1 (Warm Dusty Terracotta Suede, left side, 25 cm clear gap to table)
+        buildBeanbagMesh(BS_ZONE.bean1.x, BS_ZONE.bean1.z, Math.PI * 0.5, suedeTerracotta, 0x9e4c27);
+        // Beanbag 2 (Warm Oatmeal Beige Suede, right side, 25 cm clear gap to table & 11 cm from railing)
+        buildBeanbagMesh(BS_ZONE.bean2.x, BS_ZONE.bean2.z, -Math.PI * 0.5, suedeBeige, 0x9e856c);
+
+        // Sculptural Low Oval Pebble Oak Coffee Table (matching reference)
+        const tableGroup = new THREE.Group();
+        tableGroup.name = "RoofBattleshipPebbleTable";
+        tableGroup.position.set(BS_ZONE.table.x, 0, BS_ZONE.table.z);
+
+        const pebbleOakTex = createWarmWoodTexture("#c49768", "#885e37", "#dfb98b", 77421);
+        pebbleOakTex.repeat.set(2, 2);
+        const pebbleOakMat = new THREE.MeshStandardMaterial({
+          map: pebbleOakTex,
+          roughness: 0.44,
+          metalness: 0.04
+        });
+        const pebblePts = [
+          new THREE.Vector2(0.001, 0.000),
+          new THREE.Vector2(0.62,  0.000),
+          new THREE.Vector2(0.75,  0.026),
+          new THREE.Vector2(0.89,  0.084),
+          new THREE.Vector2(0.975, 0.160),
+          new THREE.Vector2(1.000, 0.225),
+          new THREE.Vector2(0.985, 0.282),
+          new THREE.Vector2(0.940, 0.318),
+          new THREE.Vector2(0.880, BS_ZONE.table.topY),
+          new THREE.Vector2(0.001, BS_ZONE.table.topY)
+        ];
+        const pebbleGeo = new THREE.LatheGeometry(pebblePts, 48);
+        const pebbleMesh = new THREE.Mesh(pebbleGeo, pebbleOakMat);
+        pebbleMesh.scale.set(BS_ZONE.table.halfX, 1.0, BS_ZONE.table.halfZ);
+        pebbleMesh.castShadow = true;
+        pebbleMesh.receiveShadow = true;
+        pebbleMesh.userData = { isBattleshipEntry: true };
+        tableGroup.add(pebbleMesh);
+        bsEntryMeshes.push(pebbleMesh);
+
+        // ---------------------------------------------------------------------
+        // 3. HEIRLOOM WOOD & BRASS 10x10 SEA BATTLE BOARD (ZERO-GC POOLS)
+        // ---------------------------------------------------------------------
+        const boardRoot = new THREE.Group();
+        boardRoot.position.set(0, BS_ZONE.table.topY, 0);
+        boardRoot.rotation.y = -Math.PI * 0.5; // local +X = player right (+Z), local -Z = forward (+X)
+        tableGroup.add(boardRoot);
+
+        const trayWoodMat = new THREE.MeshStandardMaterial({
+          map: warmWoodTex, color: 0x4b3322, roughness: 0.50, metalness: 0.06
+        });
+        const brassTrimMat = new THREE.MeshStandardMaterial({
+          color: 0xc9a054, roughness: 0.30, metalness: 0.84
+        });
+
+        const trayBase = new THREE.Mesh(new THREE.BoxGeometry(0.90, 0.020, 0.45), trayWoodMat);
+        trayBase.position.y = 0.010;
+        trayBase.castShadow = true;
+        trayBase.receiveShadow = true;
+        trayBase.userData = { isBattleshipEntry: true };
+        boardRoot.add(trayBase);
+        bsEntryMeshes.push(trayBase);
+
+        // Center brass divider bar between Your Fleet (left) & Enemy Waters (right)
+        const divBar = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.014, 0.40), brassTrimMat);
+        divBar.position.set(0, 0.023, 0);
+        boardRoot.add(divBar);
+
+        const texPlayerGrid = createNavalGridTexture("YOUR FLEET", "#f6c28b");
+        const texEnemyGrid = createNavalGridTexture("ENEMY WATERS", "#7dd3fc");
+
+        const matPlayerGrid = new THREE.MeshStandardMaterial({
+          map: texPlayerGrid, emissiveMap: texPlayerGrid,
+          emissive: 0xffe4c4, emissiveIntensity: 0.14,
+          roughness: 0.42, metalness: 0.08
+        });
+        const matEnemyGrid = new THREE.MeshStandardMaterial({
+          map: texEnemyGrid, emissiveMap: texEnemyGrid,
+          emissive: 0xcbeaff, emissiveIntensity: 0.16,
+          roughness: 0.42, metalness: 0.08
+        });
+
+        const playerPlate = new THREE.Mesh(new THREE.PlaneGeometry(BOARD_SIZE, BOARD_SIZE), matPlayerGrid);
+        playerPlate.rotation.x = -Math.PI * 0.5;
+        playerPlate.position.set(LEFT_BX, BOARD_Y, 0);
+        playerPlate.receiveShadow = true;
+        boardRoot.add(playerPlate);
+
+        const enemyPlate = new THREE.Mesh(new THREE.PlaneGeometry(BOARD_SIZE, BOARD_SIZE), matEnemyGrid);
+        enemyPlate.rotation.x = -Math.PI * 0.5;
+        enemyPlate.position.set(RIGHT_BX, BOARD_Y, 0);
+        enemyPlate.receiveShadow = true;
+        boardRoot.add(enemyPlate);
+
+        // Invisible pick plane strictly over Enemy Waters for crisp cell selection
+        const enemyPickPlane = new THREE.Mesh(
+          new THREE.PlaneGeometry(BOARD_SIZE, BOARD_SIZE),
+          new THREE.MeshBasicMaterial({ visible: false })
+        );
+        enemyPickPlane.rotation.x = -Math.PI * 0.5;
+        enemyPickPlane.position.set(RIGHT_BX, BOARD_Y + 0.002, 0);
+        boardRoot.add(enemyPickPlane);
+
+        // Hover highlight reticle on Enemy Waters
+        const hoverMat = new THREE.MeshBasicMaterial({
+          color: 0xf6c28b, transparent: true, opacity: 0.65, side: THREE.DoubleSide, depthWrite: false
+        });
+        const hoverFrameGeo = new THREE.RingGeometry(CELL_SIZE * 0.34, CELL_SIZE * 0.46, 4);
+        hoverFrameGeo.rotateZ(Math.PI * 0.25);
+        const hoverRing = new THREE.Mesh(hoverFrameGeo, hoverMat);
+        hoverRing.rotation.x = -Math.PI * 0.5;
+        hoverRing.position.set(RIGHT_BX, BOARD_Y + 0.004, 0);
+        hoverRing.visible = false;
+        boardRoot.add(hoverRing);
+
+        // Last shot highlight ring (follows latest AI or Player strike)
+        const lastShotMat = new THREE.MeshBasicMaterial({
+          color: 0x38bdf8, transparent: true, opacity: 0.85, side: THREE.DoubleSide, depthWrite: false
+        });
+        const lastShotRing = new THREE.Mesh(new THREE.RingGeometry(CELL_SIZE * 0.32, CELL_SIZE * 0.44, 20), lastShotMat);
+        lastShotRing.rotation.x = -Math.PI * 0.5;
+        lastShotRing.position.set(RIGHT_BX, BOARD_Y + 0.005, 0);
+        lastShotRing.visible = false;
+        boardRoot.add(lastShotRing);
+
+        function cellToLocal(boardCenterX, r, c) {
+          return {
+            x: boardCenterX - BOARD_SIZE * 0.5 + (c + 0.5) * CELL_SIZE,
+            z: -BOARD_SIZE * 0.5 + (r + 0.5) * CELL_SIZE
+          };
+        }
+
+        // Pre-allocated ship meshes (10 player ships + 10 enemy ships revealed on sink)
+        const matPlayerShip = new THREE.MeshStandardMaterial({
+          color: 0xc8a47c, emissive: 0xd99b52, emissiveIntensity: 0.08, roughness: 0.40, metalness: 0.28
+        });
+        const matSunkShip = new THREE.MeshStandardMaterial({
+          color: 0x5c3638, emissive: 0xc83e2b, emissiveIntensity: 0.24, roughness: 0.60, metalness: 0.24
+        });
+        const matEnemySunkShip = new THREE.MeshStandardMaterial({
+          color: 0x9bb2c9, emissive: 0x60a5fa, emissiveIntensity: 0.18, roughness: 0.44, metalness: 0.36
+        });
+
+        function createShipGroup(len, hullMat) {
+          const grp = new THREE.Group();
+          const hullLen = len * CELL_SIZE - 0.008;
+          const hullW = CELL_SIZE * 0.60;
+          const hullH = 0.011;
+          const hull = new THREE.Mesh(new THREE.BoxGeometry(hullLen, hullH, hullW), hullMat);
+          hull.position.y = hullH * 0.5;
+          hull.castShadow = true;
+          grp.add(hull);
+          // Minimalist bridge tower
+          const brLen = Math.min(hullLen * 0.42, CELL_SIZE * 0.65);
+          const bridge = new THREE.Mesh(new THREE.BoxGeometry(brLen, 0.010, hullW * 0.66), hullMat);
+          bridge.position.set(len > 1 ? -hullLen * 0.10 : 0, hullH + 0.005, 0);
+          grp.add(bridge);
+          grp.userData.hull = hull;
+          grp.userData.bridge = bridge;
+          grp.visible = false;
+          boardRoot.add(grp);
+          return grp;
+        }
+
+        const playerShipMeshes = FLEET_SIZES.map(len => createShipGroup(len, matPlayerShip));
+        const enemyShipMeshes = FLEET_SIZES.map(len => createShipGroup(len, matEnemySunkShip));
+
+        // Zero-GC InstancedMesh pools (200 miss tiles + 200 miss pegs + 200 hit pegs = 3 draw calls!)
+        const missTileGeo = new THREE.PlaneGeometry(CELL_SIZE * 0.86, CELL_SIZE * 0.86);
+        missTileGeo.rotateX(-Math.PI * 0.5);
+        const missTileMat = new THREE.MeshStandardMaterial({
+          color: 0x7ba4c7, emissive: 0x6ea8df, emissiveIntensity: 0.22,
+          transparent: true, opacity: 0.58, roughness: 0.60, metalness: 0.05,
+          depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1
+        });
+        const missTileInst = new THREE.InstancedMesh(missTileGeo, missTileMat, CELL_COUNT * 2);
+        missTileInst.frustumCulled = false;
+        missTileInst.count = 0;
+        boardRoot.add(missTileInst);
+
+        const missPegGeo = new THREE.SphereGeometry(0.0072, 12, 8);
+        missPegGeo.scale(1.0, 0.55, 1.0);
+        const missPegMat = new THREE.MeshStandardMaterial({
+          color: 0xdbeafe, emissive: 0x60a5fa, emissiveIntensity: 0.24, roughness: 0.25, metalness: 0.12
+        });
+        const missInst = new THREE.InstancedMesh(missPegGeo, missPegMat, CELL_COUNT * 2);
+        missInst.frustumCulled = false;
+        missInst.count = 0;
+        boardRoot.add(missInst);
+
+        const hitPegGeo = new THREE.CylinderGeometry(0.0055, 0.0082, 0.022, 12);
+        const hitPegMat = new THREE.MeshStandardMaterial({
+          color: 0xff8a65, emissive: 0xff5722, emissiveIntensity: 0.62, roughness: 0.28, metalness: 0.15
+        });
+        const hitInst = new THREE.InstancedMesh(hitPegGeo, hitPegMat, CELL_COUNT * 2);
+        hitInst.frustumCulled = false;
+        hitInst.count = 0;
+        boardRoot.add(hitInst);
+
+        roofFurnitureLayer.add(tableGroup);
+
+        // ---------------------------------------------------------------------
+        // 4. WEB AUDIO TACTICAL SOUNDS (SPLASH / HIT / SUNK / CHIME)
+        // ---------------------------------------------------------------------
+        function playBsSound(kind) {
+          if (typeof envAudio === "undefined" || !envAudio.initialized || !envAudio.unlocked || !envAudio.enabled || !envAudio.ctx || !envAudio.masterGain) return;
+          try {
+            const ctx = envAudio.ctx;
+            const now = ctx.currentTime;
+            if (kind === "miss" && envAudio.noiseBuffer) {
+              const src = ctx.createBufferSource();
+              src.buffer = envAudio.noiseBuffer;
+              const bp = ctx.createBiquadFilter();
+              bp.type = "bandpass";
+              bp.frequency.setValueAtTime(1150, now);
+              bp.frequency.exponentialRampToValueAtTime(420, now + 0.14);
+              bp.Q.value = 1.6;
+              const g = ctx.createGain();
+              g.gain.setValueAtTime(0.0001, now);
+              g.gain.linearRampToValueAtTime(0.16, now + 0.008);
+              g.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+              src.connect(bp); bp.connect(g); g.connect(envAudio.masterGain);
+              src.start(now, Math.random() * 2.5, 0.22);
+              return;
+            }
+            if (kind === "hit" || kind === "sunk") {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = kind === "sunk" ? "sawtooth" : "triangle";
+              osc.frequency.setValueAtTime(kind === "sunk" ? 165 : 240, now);
+              osc.frequency.exponentialRampToValueAtTime(kind === "sunk" ? 54 : 88, now + (kind === "sunk" ? 0.34 : 0.14));
+              const filt = ctx.createBiquadFilter();
+              filt.type = "lowpass"; filt.frequency.value = 480;
+              g.gain.setValueAtTime(0.0001, now);
+              g.gain.linearRampToValueAtTime(kind === "sunk" ? 0.24 : 0.19, now + 0.006);
+              g.gain.exponentialRampToValueAtTime(0.0001, now + (kind === "sunk" ? 0.38 : 0.18));
+              osc.connect(filt); filt.connect(g); g.connect(envAudio.masterGain);
+              osc.start(now); osc.stop(now + 0.42);
+              if (kind === "sunk") {
+                const bell = ctx.createOscillator();
+                const bg = ctx.createGain();
+                bell.type = "sine";
+                bell.frequency.setValueAtTime(528, now + 0.06);
+                bg.gain.setValueAtTime(0.0001, now + 0.06);
+                bg.gain.linearRampToValueAtTime(0.08, now + 0.08);
+                bg.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
+                bell.connect(bg); bg.connect(envAudio.masterGain);
+                bell.start(now + 0.06); bell.stop(now + 0.70);
+              }
+              return;
+            }
+            // Soft wood click / shuffle
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(420, now);
+            osc.frequency.exponentialRampToValueAtTime(160, now + 0.045);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(0.11, now + 0.003);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
+            osc.connect(g); g.connect(envAudio.masterGain);
+            osc.start(now); osc.stop(now + 0.065);
+          } catch (_) {}
+        }
+
+        // ---------------------------------------------------------------------
+        // 5. BATTLESHIP 10x10 ENGINE & 3-TIER AI (CALM / CLASSIC / MASTER)
+        // ---------------------------------------------------------------------
+        // Cell states: 0 = empty water, 1 = intact ship, 2 = miss, 3 = hit, 4 = sunk ship
+        const bsGame = {
+          playerGrid: new Uint8Array(CELL_COUNT),
+          enemyGrid: new Uint8Array(CELL_COUNT),
+          playerShips: [],
+          enemyShips: [],
+          turn: "player", // "player" | "ai"
+          started: false,
+          winner: 0,      // 0 = active, 1 = player wins, -1 = AI wins
+          aiLevel: "classic",
+          aiTimer: 0.0,
+          aiHits: [],     // active unsunk hit indices on player board
+          shotsPlayer: 0,
+          shotsAi: 0
+        };
+
+        function placeRandomFleet(grid) {
+          for (let attempt = 0; attempt < 60; attempt++) {
+            grid.fill(0);
+            const ships = [];
+            let ok = true;
+            for (let s = 0; s < FLEET_SIZES.length; s++) {
+              const len = FLEET_SIZES[s];
+              let placed = false;
+              for (let tries = 0; tries < 140; tries++) {
+                const horiz = Math.random() < 0.5;
+                const r0 = Math.floor(Math.random() * (horiz ? N : (N - len + 1)));
+                const c0 = Math.floor(Math.random() * (horiz ? (N - len + 1) : N));
+                let clear = true;
+                for (let k = 0; k < len && clear; k++) {
+                  const rr = r0 + (horiz ? 0 : k);
+                  const cc = c0 + (horiz ? k : 0);
+                  for (let dr = -1; dr <= 1 && clear; dr++) {
+                    for (let dc = -1; dc <= 1; dc++) {
+                      const nr = rr + dr, nc = cc + dc;
+                      if (nr >= 0 && nr < N && nc >= 0 && nc < N && grid[nr * N + nc] !== 0) {
+                        clear = false; break;
+                      }
+                    }
+                  }
+                }
+                if (clear) {
+                  const cells = [];
+                  for (let k = 0; k < len; k++) {
+                    const idx = (r0 + (horiz ? 0 : k)) * N + (c0 + (horiz ? k : 0));
+                    grid[idx] = 1;
+                    cells.push(idx);
+                  }
+                  ships.push({ r: r0, c: c0, len, horiz, cells, sunk: false });
+                  placed = true;
+                  break;
+                }
+              }
+              if (!placed) { ok = false; break; }
+            }
+            if (ok) return ships;
+          }
+          return [];
+        }
+
+        const _bsDummy = new THREE.Object3D();
+
+        function positionShipMesh(grp, ship, boardX, mat) {
+          const rMid = ship.r + (ship.horiz ? 0 : (ship.len - 1) * 0.5);
+          const cMid = ship.c + (ship.horiz ? (ship.len - 1) * 0.5 : 0);
+          const p = cellToLocal(boardX, rMid, cMid);
+          grp.position.set(p.x, BOARD_Y + 0.001, p.z);
+          grp.rotation.y = ship.horiz ? 0 : Math.PI * 0.5;
+          grp.userData.hull.material = mat;
+          grp.userData.bridge.material = mat;
+        }
+
+        function syncBattleshipBoardVisuals() {
+          // 1. Update ship meshes
+          for (let i = 0; i < bsGame.playerShips.length; i++) {
+            const sh = bsGame.playerShips[i];
+            const grp = playerShipMeshes[i];
+            grp.visible = true;
+            positionShipMesh(grp, sh, LEFT_BX, sh.sunk ? matSunkShip : matPlayerShip);
+          }
+          for (let i = 0; i < bsGame.enemyShips.length; i++) {
+            const sh = bsGame.enemyShips[i];
+            const grp = enemyShipMeshes[i];
+            const showEnemy = sh.sunk || bsGame.winner !== 0;
+            grp.visible = showEnemy;
+            if (showEnemy) {
+              positionShipMesh(grp, sh, RIGHT_BX, sh.sunk ? matSunkShip : matEnemySunkShip);
+            }
+          }
+
+          // 2. Rebuild Miss Tiles, Miss Pegs & Hit Pegs across both boards
+          let missIdx = 0;
+          let hitIdx = 0;
+          for (let side = 0; side < 2; side++) {
+            const grid = side === 0 ? bsGame.playerGrid : bsGame.enemyGrid;
+            const bx = side === 0 ? LEFT_BX : RIGHT_BX;
+            for (let idx = 0; idx < CELL_COUNT; idx++) {
+              const v = grid[idx];
+              if (v !== 2 && v !== 3 && v !== 4) continue;
+              const r = Math.floor(idx / N);
+              const c = idx % N;
+              const p = cellToLocal(bx, r, c);
+              if (v === 2) {
+                _bsDummy.position.set(p.x, BOARD_Y + 0.0022, p.z);
+                _bsDummy.rotation.set(0, 0, 0);
+                _bsDummy.scale.set(1, 1, 1);
+                _bsDummy.updateMatrix();
+                missTileInst.setMatrixAt(missIdx, _bsDummy.matrix);
+                _bsDummy.position.set(p.x, BOARD_Y + 0.0048, p.z);
+                _bsDummy.updateMatrix();
+                missInst.setMatrixAt(missIdx, _bsDummy.matrix);
+                missIdx++;
+              } else {
+                _bsDummy.position.set(p.x, BOARD_Y + 0.017, p.z);
+                _bsDummy.rotation.set(0, 0, 0);
+                _bsDummy.scale.set(1, 1, 1);
+                _bsDummy.updateMatrix();
+                hitInst.setMatrixAt(hitIdx++, _bsDummy.matrix);
+              }
+            }
+          }
+          missTileInst.count = missIdx;
+          missInst.count = missIdx;
+          hitInst.count = hitIdx;
+          missTileInst.instanceMatrix.needsUpdate = true;
+          missInst.instanceMatrix.needsUpdate = true;
+          hitInst.instanceMatrix.needsUpdate = true;
+        }
+
+        function countAliveShips(ships) {
+          let n = 0;
+          for (let i = 0; i < ships.length; i++) { if (!ships[i].sunk) n++; }
+          return n;
+        }
+
+        function markShipHaloAsMiss(grid, ship) {
+          for (let k = 0; k < ship.cells.length; k++) {
+            const idx = ship.cells[k];
+            grid[idx] = 4;
+            const r = Math.floor(idx / N);
+            const c = idx % N;
+            for (let dr = -1; dr <= 1; dr++) {
+              for (let dc = -1; dc <= 1; dc++) {
+                const nr = r + dr, nc = c + dc;
+                if (nr >= 0 && nr < N && nc >= 0 && nc < N) {
+                  const nIdx = nr * N + nc;
+                  if (grid[nIdx] === 0) grid[nIdx] = 2;
+                }
+              }
+            }
+          }
+        }
+
+        function applyShot(grid, ships, idx) {
+          const v = grid[idx];
+          if (v === 2 || v === 3 || v === 4) return null;
+          if (v === 0) {
+            grid[idx] = 2;
+            return { hit: false, sunk: false, ship: null };
+          }
+          grid[idx] = 3;
+          let hitShip = null;
+          for (let i = 0; i < ships.length; i++) {
+            if (ships[i].cells.indexOf(idx) !== -1) { hitShip = ships[i]; break; }
+          }
+          let sunk = false;
+          if (hitShip) {
+            sunk = true;
+            for (let k = 0; k < hitShip.cells.length; k++) {
+              if (grid[hitShip.cells[k]] !== 3) { sunk = false; break; }
+            }
+            if (sunk) {
+              hitShip.sunk = true;
+              markShipHaloAsMiss(grid, hitShip);
+            }
+          }
+          return { hit: true, sunk, ship: hitShip };
+        }
+
+        function chooseAiTargetCell() {
+          const grid = bsGame.playerGrid;
+          const avail = [];
+          for (let i = 0; i < CELL_COUNT; i++) {
+            if (grid[i] === 0 || grid[i] === 1) avail.push(i);
+          }
+          if (avail.length === 0) return -1;
+
+          // Target mode: finish wounded unsunk ships first
+          if (bsGame.aiHits.length > 0) {
+            const cands = [];
+            if (bsGame.aiHits.length >= 2 && bsGame.aiLevel !== "calm") {
+              const r0 = Math.floor(bsGame.aiHits[0] / N);
+              const c0 = bsGame.aiHits[0] % N;
+              const r1 = Math.floor(bsGame.aiHits[1] / N);
+              const sameRow = (r0 === r1);
+              if (sameRow) {
+                let minC = N, maxC = -1;
+                for (let i = 0; i < bsGame.aiHits.length; i++) {
+                  const cc = bsGame.aiHits[i] % N;
+                  if (cc < minC) minC = cc;
+                  if (cc > maxC) maxC = cc;
+                }
+                if (minC > 0 && (grid[r0 * N + (minC - 1)] === 0 || grid[r0 * N + (minC - 1)] === 1)) cands.push(r0 * N + (minC - 1));
+                if (maxC < N - 1 && (grid[r0 * N + (maxC + 1)] === 0 || grid[r0 * N + (maxC + 1)] === 1)) cands.push(r0 * N + (maxC + 1));
+              } else {
+                let minR = N, maxR = -1;
+                for (let i = 0; i < bsGame.aiHits.length; i++) {
+                  const rr = Math.floor(bsGame.aiHits[i] / N);
+                  if (rr < minR) minR = rr;
+                  if (rr > maxR) maxR = rr;
+                }
+                if (minR > 0 && (grid[(minR - 1) * N + c0] === 0 || grid[(minR - 1) * N + c0] === 1)) cands.push((minR - 1) * N + c0);
+                if (maxR < N - 1 && (grid[(maxR + 1) * N + c0] === 0 || grid[(maxR + 1) * N + c0] === 1)) cands.push((maxR + 1) * N + c0);
+              }
+            }
+            if (cands.length === 0) {
+              const dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+              for (let h = 0; h < bsGame.aiHits.length; h++) {
+                const hr = Math.floor(bsGame.aiHits[h] / N);
+                const hc = bsGame.aiHits[h] % N;
+                for (let d = 0; d < 4; d++) {
+                  const nr = hr + dirs[d][0], nc = hc + dirs[d][1];
+                  if (nr >= 0 && nr < N && nc >= 0 && nc < N) {
+                    const ni = nr * N + nc;
+                    if ((grid[ni] === 0 || grid[ni] === 1) && cands.indexOf(ni) === -1) cands.push(ni);
+                  }
+                }
+              }
+            }
+            if (cands.length > 0) return cands[Math.floor(Math.random() * cands.length)];
+          }
+
+          // Hunt mode
+          if (bsGame.aiLevel === "calm") {
+            return avail[Math.floor(Math.random() * avail.length)];
+          }
+
+          if (bsGame.aiLevel === "master") {
+            // Probability density heatmap for all remaining unsunk player ships
+            const heat = new Uint16Array(CELL_COUNT);
+            let maxH = 0;
+            for (let s = 0; s < bsGame.playerShips.length; s++) {
+              const sh = bsGame.playerShips[s];
+              if (sh.sunk) continue;
+              const len = sh.len;
+              for (let r = 0; r < N; r++) {
+                for (let c = 0; c <= N - len; c++) {
+                  let fits = true;
+                  for (let k = 0; k < len; k++) {
+                    const v = grid[r * N + (c + k)];
+                    if (v === 2 || v === 3 || v === 4) { fits = false; break; }
+                  }
+                  if (fits) {
+                    for (let k = 0; k < len; k++) {
+                      const idx = r * N + (c + k);
+                      heat[idx]++;
+                      if (heat[idx] > maxH) maxH = heat[idx];
+                    }
+                  }
+                }
+              }
+              if (len > 1) {
+                for (let r = 0; r <= N - len; r++) {
+                  for (let c = 0; c < N; c++) {
+                    let fits = true;
+                    for (let k = 0; k < len; k++) {
+                      const v = grid[(r + k) * N + c];
+                      if (v === 2 || v === 3 || v === 4) { fits = false; break; }
+                    }
+                    if (fits) {
+                      for (let k = 0; k < len; k++) {
+                        const idx = (r + k) * N + c;
+                        heat[idx]++;
+                        if (heat[idx] > maxH) maxH = heat[idx];
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            if (maxH > 0) {
+              const best = [];
+              const thresh = Math.max(1, Math.floor(maxH * 0.92));
+              for (let i = 0; i < avail.length; i++) {
+                if (heat[avail[i]] >= thresh) best.push(avail[i]);
+              }
+              if (best.length > 0) return best[Math.floor(Math.random() * best.length)];
+            }
+          }
+
+          // Classic checkerboard parity hunt
+          const parity = [];
+          for (let i = 0; i < avail.length; i++) {
+            const idx = avail[i];
+            if (((Math.floor(idx / N) + (idx % N)) & 1) === 0) parity.push(idx);
+          }
+          const pool = parity.length > 0 ? parity : avail;
+          return pool[Math.floor(Math.random() * pool.length)];
+        }
+
+        function setLastShotRing(boardX, idx, colorHex) {
+          const r = Math.floor(idx / N);
+          const c = idx % N;
+          const p = cellToLocal(boardX, r, c);
+          lastShotRing.position.set(p.x, BOARD_Y + 0.006, p.z);
+          lastShotMat.color.setHex(colorHex);
+          lastShotRing.visible = true;
+        }
+
+        function performAiTurn() {
+          if (bsGame.winner !== 0 || bsGame.turn !== "ai") return;
+          const targetIdx = chooseAiTargetCell();
+          if (targetIdx < 0) { bsGame.turn = "player"; updateBattleshipUI(); return; }
+          bsGame.shotsAi++;
+          const res = applyShot(bsGame.playerGrid, bsGame.playerShips, targetIdx);
+          if (!res) { bsGame.turn = "player"; updateBattleshipUI(); return; }
+
+          setLastShotRing(LEFT_BX, targetIdx, res.hit ? 0xff7043 : 0x93c5fd);
+          if (res.hit) {
+            bsGame.aiHits.push(targetIdx);
+            if (res.sunk && res.ship) {
+              bsGame.aiHits = bsGame.aiHits.filter(h => res.ship.cells.indexOf(h) === -1);
+              playBsSound("sunk");
+              showToast("Opponent sunk your " + res.ship.len + "-deck vessel");
+            } else {
+              playBsSound("hit");
+            }
+            if (countAliveShips(bsGame.playerShips) === 0) {
+              bsGame.winner = -1;
+              showToast("Sea Battle · Fleet lost");
+            } else {
+              bsGame.aiTimer = 0.62;
+            }
+          } else {
+            playBsSound("miss");
+            bsGame.turn = "player";
+          }
+          syncBattleshipBoardVisuals();
+          updateBattleshipUI();
+        }
+
+        function resetBattleshipGame(silent = false) {
+          bsGame.playerShips = placeRandomFleet(bsGame.playerGrid);
+          bsGame.enemyShips = placeRandomFleet(bsGame.enemyGrid);
+          bsGame.turn = "player";
+          bsGame.started = false;
+          bsGame.winner = 0;
+          bsGame.aiTimer = 0.0;
+          bsGame.aiHits = [];
+          bsGame.shotsPlayer = 0;
+          bsGame.shotsAi = 0;
+          lastShotRing.visible = false;
+          hoverRing.visible = false;
+          syncBattleshipBoardVisuals();
+          updateBattleshipUI();
+          if (!silent) {
+            playBsSound("click");
+            showToast("Sea Battle 10×10 · Tap Enemy Waters (right grid) to fire");
+          }
+        }
+
+        function shufflePlayerFleet() {
+          if (bsGame.started && bsGame.winner === 0) {
+            resetBattleshipGame(false);
+            return;
+          }
+          bsGame.playerShips = placeRandomFleet(bsGame.playerGrid);
+          syncBattleshipBoardVisuals();
+          playBsSound("click");
+          showToast("Fleet formation shuffled");
+        }
+
+        function setBattleshipAiLevel(lvl) {
+          if (lvl !== "calm" && lvl !== "classic" && lvl !== "master") return;
+          bsGame.aiLevel = lvl;
+          playBsSound("click");
+          updateBattleshipUI();
+          showToast("Sea Battle AI · " + lvl.charAt(0).toUpperCase() + lvl.slice(1));
+        }
+
+        // ---------------------------------------------------------------------
+        // 6. CAMERA SEATING, RAYCAST PICKING & UI SYNC
+        // ---------------------------------------------------------------------
+        const _bsSeatTarget = new THREE.Vector3();
+        const _bsLocalPt = new THREE.Vector3();
+
+        function getResponsiveSeatPos(outVec) {
+          // Pull camera gently back on portrait phones so both 10x10 grids fit with comfortable margins
+          const aspect = camera.aspect || (window.innerWidth / Math.max(1, window.innerHeight));
+          const narrowT = THREE.MathUtils.clamp((1.05 - aspect) / 0.50, 0.0, 1.0);
+          return outVec.set(
+            1.44 - narrowT * 0.34,
+            ROOF_Y + 1.18 + narrowT * 0.30,
+            BS_ZONE.table.z
+          );
+        }
+
+        function pickEnemyCell(clientX, clientY) {
+          pointerNDC.x = (clientX / window.innerWidth) * 2 - 1;
+          pointerNDC.y = -(clientY / window.innerHeight) * 2 + 1;
+          raycaster.setFromCamera(pointerNDC, camera);
+          const hits = raycaster.intersectObject(enemyPickPlane, false);
+          if (hits.length === 0) return -1;
+          _bsLocalPt.copy(hits[0].point);
+          boardRoot.worldToLocal(_bsLocalPt);
+          const c = Math.floor((_bsLocalPt.x - (RIGHT_BX - BOARD_SIZE * 0.5)) / CELL_SIZE);
+          const r = Math.floor((_bsLocalPt.z + BOARD_SIZE * 0.5) / CELL_SIZE);
+          if (r < 0 || r >= N || c < 0 || c >= N) return -1;
+          return r * N + c;
+        }
+
+        function updateBattleshipHover(clientX, clientY) {
+          if (player.surfaceState !== "BATTLESHIP" || bsGame.winner !== 0 || bsGame.turn !== "player") {
+            hoverRing.visible = false;
+            container.classList.remove("bs-hover");
+            return;
+          }
+          const idx = pickEnemyCell(clientX, clientY);
+          if (idx >= 0 && (bsGame.enemyGrid[idx] === 0 || bsGame.enemyGrid[idx] === 1)) {
+            const r = Math.floor(idx / N);
+            const c = idx % N;
+            const p = cellToLocal(RIGHT_BX, r, c);
+            hoverRing.position.set(p.x, BOARD_Y + 0.005, p.z);
+            hoverRing.visible = true;
+            container.classList.add("bs-hover");
+          } else {
+            hoverRing.visible = false;
+            container.classList.remove("bs-hover");
+          }
+        }
+
+        function handleBattleshipTap(clientX, clientY) {
+          if (bsGame.winner !== 0 || bsGame.turn !== "player") return;
+          const idx = pickEnemyCell(clientX, clientY);
+          if (idx < 0) return;
+          const res = applyShot(bsGame.enemyGrid, bsGame.enemyShips, idx);
+          if (!res) return;
+          bsGame.started = true;
+          bsGame.shotsPlayer++;
+          hoverRing.visible = false;
+          setLastShotRing(RIGHT_BX, idx, res.hit ? 0xff7043 : 0xe2e8f0);
+
+          if (res.hit) {
+            if (res.sunk && res.ship) {
+              playBsSound("sunk");
+              showToast("Direct hit · Enemy " + res.ship.len + "-deck vessel sunk!");
+            } else {
+              playBsSound("hit");
+              showToast("Hit · Fire again");
+            }
+            if (countAliveShips(bsGame.enemyShips) === 0) {
+              bsGame.winner = 1;
+              showToast("Sea Battle · Victory!");
+            }
+          } else {
+            playBsSound("miss");
+            bsGame.turn = "ai";
+            bsGame.aiTimer = 0.56;
+          }
+          syncBattleshipBoardVisuals();
+          updateBattleshipUI();
+        }
+
+        function enterBattleship() {
+          if (player.surfaceState === "BATTLESHIP") return;
+          if (player.surfaceState === "BINOCULAR") {
+            document.body.classList.remove("binocular-mode");
+            if (roofState.binoHeadGroup) roofState.binoHeadGroup.visible = true;
+            roofState.targetFov = 60.0;
+          }
+          if (player.surfaceState !== "ROOF" && player.surfaceState !== "LANDING" && player.surfaceState !== "ROOF_SITTING" && player.surfaceState !== "BINOCULAR") {
+            showToast("Go up to the roof to play Sea Battle");
+            return;
+          }
+          const curPos = player.position.clone();
+          const seatDest = getResponsiveSeatPos(new THREE.Vector3());
+          startWaypointGlide([curPos, BS_ZONE.standPos.clone(), seatDest], BS_ZONE.baseYaw, BS_ZONE.basePitch, "BATTLESHIP", ROOF_Y, 1.0);
+        }
+
+        function exitBattleship() {
+          if (player.surfaceState !== "BATTLESHIP" || glide.active) return;
+          hoverRing.visible = false;
+          container.classList.remove("bs-hover");
+          const curPos = player.position.clone();
+          startWaypointGlide([curPos, BS_ZONE.standPos.clone()], 0.0, -0.04, "ROOF", ROOF_Y, 1.0);
+          updateBattleshipUI();
+        }
+
+        function onBattleshipArrived() {
+          getResponsiveSeatPos(player.position);
+          updateBattleshipUI();
+          showToast("Sea Battle 10×10 · Tap right grid (Enemy Waters) to fire");
+        }
+
+        function stepBattleshipSeatedPos(dt) {
+          player.velocity.set(0, 0, 0);
+          getResponsiveSeatPos(_bsSeatTarget);
+          player.position.lerp(_bsSeatTarget, 1 - Math.exp(-10 * dt));
+        }
+
+        function clampBattleshipAngles() {
+          const relYaw = wrapAngle(player.targetYaw - BS_ZONE.baseYaw);
+          player.targetYaw = BS_ZONE.baseYaw + THREE.MathUtils.clamp(relYaw, -0.58, 0.58);
+          player.targetPitch = THREE.MathUtils.clamp(player.targetPitch, -1.25, -0.28);
+        }
+
+        let lastBsUiKey = "";
+        function updateBattleshipUI() {
+          const bar = document.getElementById("bs-bar");
+          const card = document.getElementById("bs-result-card");
+          const active = (player.surfaceState === "BATTLESHIP");
+          if (bar) bar.classList.toggle("visible", active);
+          if (card) card.classList.toggle("visible", active && bsGame.winner !== 0);
+
+          const pAlive = countAliveShips(bsGame.playerShips);
+          const eAlive = countAliveShips(bsGame.enemyShips);
+          const uiKey = active + "|" + bsGame.turn + "|" + bsGame.winner + "|" + bsGame.aiLevel + "|" + bsGame.started + "|" + pAlive + "|" + eAlive;
+          if (uiKey === lastBsUiKey) return;
+          lastBsUiKey = uiKey;
+
+          const led = document.getElementById("bs-led");
+          const lbl = document.getElementById("bs-status-label");
+          const badge = document.getElementById("bs-fleet-badge");
+          const btnShuf = document.getElementById("btn-bs-shuffle");
+
+          if (led) {
+            led.classList.remove("ai-turn", "win", "lose");
+            if (bsGame.winner === 1) led.classList.add("win");
+            else if (bsGame.winner === -1) led.classList.add("lose");
+            else if (bsGame.turn === "ai") led.classList.add("ai-turn");
+          }
+          if (lbl) {
+            if (bsGame.winner === 1) lbl.textContent = "Sea Battle · Victory";
+            else if (bsGame.winner === -1) lbl.textContent = "Sea Battle · Defeat";
+            else if (bsGame.turn === "ai") lbl.textContent = "Sea Battle · Opponent Firing...";
+            else lbl.textContent = "Sea Battle · Your Shot";
+          }
+          if (badge) badge.textContent = "Ships " + pAlive + "·" + eAlive;
+          if (btnShuf) btnShuf.disabled = bsGame.started && bsGame.winner === 0;
+
+          document.querySelectorAll("#bs-diff-group .bs-diff-btn").forEach(b => {
+            b.classList.toggle("active", b.getAttribute("data-bslevel") === bsGame.aiLevel);
+          });
+
+          if (card && active && bsGame.winner !== 0) {
+            card.classList.remove("mode-victory", "mode-defeat");
+            card.classList.add(bsGame.winner === 1 ? "mode-victory" : "mode-defeat");
+            const tEl = document.getElementById("bs-res-title");
+            const sEl = document.getElementById("bs-res-sub");
+            if (tEl) tEl.textContent = bsGame.winner === 1 ? "Sea Battle · Victory" : "Sea Battle · Defeat";
+            if (sEl) {
+              sEl.textContent = bsGame.winner === 1
+                ? ("All 10 enemy vessels sunk in " + bsGame.shotsPlayer + " shots · " + pAlive + " of your ships still afloat.")
+                : ("Your fleet went down after " + bsGame.shotsAi + " enemy shots · " + eAlive + " enemy vessels remained.");
+            }
+          }
+        }
+
+        function updateBattleship(dt, elapsed) {
+          // Night/Sunset gentle board, ship & miss-cell glow so everything stays crisp in Midnight with 0 extra PointLights
+          const nf = (typeof dygnet !== "undefined") ? (dygnet.nightFactor || 0) : 0;
+          const dusk = (typeof dygnet !== "undefined" && dygnet.currentKey === "sunset") ? 0.35 : 0;
+          const nightMix = Math.max(nf, dusk);
+          const glowAmt = 0.14 + nightMix * 0.36;
+          matPlayerGrid.emissiveIntensity = glowAmt;
+          matEnemyGrid.emissiveIntensity = glowAmt + 0.03;
+          matPlayerShip.emissiveIntensity = 0.08 + nightMix * 0.54;
+          matSunkShip.emissiveIntensity = 0.24 + nightMix * 0.44;
+          matEnemySunkShip.emissiveIntensity = 0.18 + nightMix * 0.44;
+          missTileMat.emissiveIntensity = 0.22 + nightMix * 0.42;
+          missPegMat.emissiveIntensity = 0.24 + nightMix * 0.42;
+          hitPegMat.emissiveIntensity = 0.62 + nightMix * 0.28;
+
+          if (hoverRing.visible) {
+            hoverMat.opacity = 0.48 + 0.25 * Math.sin(elapsed * 5.4);
+          }
+          if (lastShotRing.visible) {
+            const sc = 0.94 + 0.08 * Math.sin(elapsed * 4.2);
+            lastShotRing.scale.set(sc, sc, 1);
+          }
+
+          if (bsGame.winner === 0 && bsGame.turn === "ai" && bsGame.aiTimer > 0) {
+            bsGame.aiTimer -= dt;
+            if (bsGame.aiTimer <= 0) {
+              performAiTurn();
+            }
+          }
+        }
+
+        // Bind UI Controls
+        document.getElementById("btn-roof-bs")?.addEventListener("click", () => enterBattleship());
+        document.getElementById("btn-bs-stand")?.addEventListener("click", () => exitBattleship());
+        document.getElementById("btn-bs-shuffle")?.addEventListener("click", () => shufflePlayerFleet());
+        document.getElementById("btn-bs-reset")?.addEventListener("click", () => resetBattleshipGame(false));
+        document.getElementById("btn-bs-res-new")?.addEventListener("click", () => resetBattleshipGame(false));
+        document.getElementById("btn-bs-res-stand")?.addEventListener("click", () => exitBattleship());
+        document.querySelectorAll("#bs-diff-group .bs-diff-btn").forEach(b => {
+          b.addEventListener("click", () => setBattleshipAiLevel(b.getAttribute("data-bslevel")));
+        });
+
+        resetBattleshipGame(true);
+
+        return {
+          enterBattleship,
+          exitBattleship,
+          onBattleshipArrived,
+          stepBattleshipSeatedPos,
+          clampBattleshipAngles,
+          handleBattleshipTap,
+          updateBattleshipHover,
+          updateBattleshipUI,
+          updateBattleship
+        };
+      })();
+
       // Коллизии мебели кровли (свободный коридор выхода с лестницы X: 1.57..2.75 сохранён)
       function resolveRoofFurnitureCollisions(pos) {
         function pushAABB(cx, cz, halfW, halfD) {
@@ -9570,6 +10880,9 @@
         pushAABB(ROOF_ZONE.bar.x, ROOF_ZONE.bar.z, ROOF_ZONE.bar.halfW, ROOF_ZONE.bar.halfD);
         pushCircle(ROOF_ZONE.fireBowl.x, ROOF_ZONE.fireBowl.z, ROOF_ZONE.fireBowl.radius);
         pushCircle(ROOF_ZONE.binocular.x, ROOF_ZONE.binocular.z, ROOF_ZONE.binocular.radius);
+        pushAABB(BS_ZONE.table.x, BS_ZONE.table.z, BS_ZONE.table.halfX, BS_ZONE.table.halfZ);
+        pushCircle(BS_ZONE.bean1.x, BS_ZONE.bean1.z, BS_ZONE.bean1.radius);
+        pushCircle(BS_ZONE.bean2.x, BS_ZONE.bean2.z, BS_ZONE.bean2.radius);
       }
 
       // --- ИНТЕРАКТИВНЫЕ ДЕЙСТВИЯ КРОВЛИ (ОГОНЬ, ХОЛОДИЛЬНИК, ЛАМПА, ДИВАН, БИНОКУЛЯР) ---
@@ -10482,7 +11795,7 @@
 
         const st = player.surfaceState;
         const isAstral = (st === "ASTRAL" || st === "ASTRAL_ENTER" || st === "ASTRAL_EXIT");
-        const isOnRoof = (st === "ROOF" || st === "ROOF_SITTING" || st === "BINOCULAR" || st === "LANDING");
+        const isOnRoof = (st === "ROOF" || st === "ROOF_SITTING" || st === "BINOCULAR" || st === "LANDING" || st === "BATTLESHIP");
         const isOnBoat = (st === "BOAT");
         const isInsideHall = (st === "MEDITATING" || st === "HALL_SOFA") || (st === "GROUND" && player.position.z > PORTAL_Z + 0.05);
         const isOnPier = (st === "GROUND" && player.position.z < PIER.startZ);
@@ -11219,6 +12532,11 @@
           return;
         }
 
+        if (player.surfaceState === "BATTLESHIP") {
+          handleBattleshipTap(clientX, clientY);
+          return;
+        }
+
         // Режим бинокуляра на кровле: обзор перетаскиванием, выход кнопкой или Esc
         if (player.surfaceState === "BINOCULAR") {
           return;
@@ -11377,6 +12695,11 @@
           const sofaHits = raycaster.intersectObjects(roofSofaMeshes, false);
           if (sofaHits.length > 0 && sofaHits[0].distance < 9.5) {
             sitOnRoofSofa();
+            return;
+          }
+          const bsHits = raycaster.intersectObjects(bsEntryMeshes, false);
+          if (bsHits.length > 0 && bsHits[0].distance < 9.5) {
+            enterBattleship();
             return;
           }
         }
@@ -11625,6 +12948,12 @@
           }
           return;
         }
+        if (player.surfaceState === 'BATTLESHIP') {
+          if (e.code === 'Escape') {
+            exitBattleship();
+          }
+          return;
+        }
         if (player.surfaceState === 'ROOF_SITTING') {
           if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'Escape'].includes(e.code)) {
             leaveRoofPose();
@@ -11682,6 +13011,8 @@
           const relYaw = wrapAngle(player.targetYaw);
           player.targetYaw = THREE.MathUtils.clamp(relYaw, -1.40, 1.40);
           player.targetPitch = THREE.MathUtils.clamp(player.targetPitch, -0.52, 0.42);
+        } else if (player.surfaceState === 'BATTLESHIP') {
+          clampBattleshipAngles();
         }
       }
 
@@ -11705,7 +13036,7 @@
 
           if (Math.hypot(e.clientX - pointer.startX, e.clientY - pointer.startY) > 5) {
             pointer.moved = true;
-            if (player.surfaceState !== 'SITTING' && player.surfaceState !== 'BOAT' && player.surfaceState !== 'MEDITATING' && player.surfaceState !== 'HALL_SOFA' && player.surfaceState !== 'ASTRAL' && player.surfaceState !== 'ASTRAL_ENTER' && player.surfaceState !== 'ASTRAL_EXIT' && player.surfaceState !== 'ROOF_SITTING' && player.surfaceState !== 'BINOCULAR') {
+            if (player.surfaceState !== 'SITTING' && player.surfaceState !== 'BOAT' && player.surfaceState !== 'MEDITATING' && player.surfaceState !== 'HALL_SOFA' && player.surfaceState !== 'ASTRAL' && player.surfaceState !== 'ASTRAL_ENTER' && player.surfaceState !== 'ASTRAL_EXIT' && player.surfaceState !== 'ROOF_SITTING' && player.surfaceState !== 'BINOCULAR' && player.surfaceState !== 'BATTLESHIP') {
               glide.active = false;
             }
           }
@@ -11771,8 +13102,12 @@
             container.classList.remove('pointer-hover');
             return;
           }
+          if (player.surfaceState === 'BATTLESHIP') {
+            updateBattleshipHover(e.clientX, e.clientY);
+            return;
+          }
           if (player.surfaceState === 'ROOF' || player.surfaceState === 'LANDING' || player.surfaceState === 'ROOF_SITTING') {
-            const roofHoverTargets = [...roofFireMeshes, ...roofFridgeMeshes, ...roofLampMeshes, ...roofBinoMeshes, ...roofSofaMeshes];
+            const roofHoverTargets = [...roofFireMeshes, ...roofFridgeMeshes, ...roofLampMeshes, ...roofBinoMeshes, ...roofSofaMeshes, ...bsEntryMeshes];
             const rItemHits = raycaster.intersectObjects(roofHoverTargets, false);
             if (rItemHits.length > 0 && rItemHits[0].distance < 9.5) {
               container.classList.add('pointer-hover');
@@ -11869,7 +13204,7 @@
 
             if (Math.hypot(t.clientX - pointer.startX, t.clientY - pointer.startY) > 7) {
               pointer.moved = true;
-              if (player.surfaceState !== 'SITTING' && player.surfaceState !== 'BOAT' && player.surfaceState !== 'MEDITATING' && player.surfaceState !== 'HALL_SOFA' && player.surfaceState !== 'ASTRAL' && player.surfaceState !== 'ASTRAL_ENTER' && player.surfaceState !== 'ASTRAL_EXIT' && player.surfaceState !== 'ROOF_SITTING' && player.surfaceState !== 'BINOCULAR') {
+              if (player.surfaceState !== 'SITTING' && player.surfaceState !== 'BOAT' && player.surfaceState !== 'MEDITATING' && player.surfaceState !== 'HALL_SOFA' && player.surfaceState !== 'ASTRAL' && player.surfaceState !== 'ASTRAL_ENTER' && player.surfaceState !== 'ASTRAL_EXIT' && player.surfaceState !== 'ROOF_SITTING' && player.surfaceState !== 'BINOCULAR' && player.surfaceState !== 'BATTLESHIP') {
                 glide.active = false;
               }
             }
@@ -11920,6 +13255,7 @@
         updateBoatAndGate(dt, elapsed);
         updateMeditationHall(dt, elapsed);
         updateRoofStage26(dt, elapsed);
+        updateBattleship(dt, elapsed);
         updateAmbientAudio(dt, elapsed);
 
         // Анимация бегунка шкалы и поворот ручки громкости радио
@@ -12026,6 +13362,8 @@
               player.position.copy(ROOF_ZONE.sofa.seatWorldPos);
               updateRoofBarUI(true);
               showToast("Rooftop sofa · Tap the fire bowl to toggle flames");
+            } else if (player.surfaceState === 'BATTLESHIP') {
+              onBattleshipArrived();
             } else if (player.surfaceState === 'BINOCULAR') {
               player.position.copy(ROOF_ZONE.binocular.eyeWorldPos);
               document.body.classList.add("binocular-mode");
@@ -12065,6 +13403,8 @@
           } else if (player.surfaceState === 'ROOF_SITTING') {
             player.velocity.set(0, 0, 0);
             player.position.lerp(ROOF_ZONE.sofa.seatWorldPos, 1 - Math.exp(-12 * dt));
+          } else if (player.surfaceState === 'BATTLESHIP') {
+            stepBattleshipSeatedPos(dt);
           } else if (player.surfaceState === 'BINOCULAR') {
             player.velocity.set(0, 0, 0);
             player.position.lerp(ROOF_ZONE.binocular.eyeWorldPos, 1 - Math.exp(-16 * dt));
